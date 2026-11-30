@@ -5,27 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hermes</title>
 <meta name="description" content="hermes — Privater Mail-Server von pklnx.space">
-<meta name="theme-color" content="#161616">
+<meta name="theme-color" content="#1c1c1e">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23161616'/%3E%3Cpath%20fill='%23f4f4f4'%20d='M5.5%2024.5%20L5.5%2051.5%20L58.5%2051.5%20L58.5%2024.5%20L51.5%2024.5%20L51.5%2044.5%20L12.5%2044.5%20L12.5%2024.5%20Z'/%3E%3Cpath%20fill='%23a56eff'%20d='M30.2%2013%20L33.8%2013%20L37.1%2022.9%20L47%2026.2%20L47%2029.8%20L37.1%2033.1%20L33.8%2043%20L30.2%2043%20L26.9%2033.1%20L17%2029.8%20L17%2026.2%20L26.9%2022.9%20Z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%20role='img'%20aria-label='pklnx.space'%3E%3Ctitle%3Epklnx.space%3C/title%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%237a74e3'/%3E%3Cg%20transform='translate(8%208)%20scale(0.75)'%3E%3Cpath%20fill='%23ffffff'%20d='M32.54%206.93%20L58.54%2019.93%20A1.2%201.2%200%200%201%2058.54%2022.07%20L32.54%2035.07%20A1.2%201.2%200%200%201%2031.46%2035.07%20L5.46%2022.07%20A1.2%201.2%200%200%201%205.46%2019.93%20L31.46%206.93%20A1.2%201.2%200%200%201%2032.54%206.93%20Z'/%3E%3Cpath%20fill='%23ffffff'%20d='M12.08%2027.62%20L5.46%2030.93%20A1.2%201.2%200%200%200%205.46%2033.07%20L31.46%2046.07%20A1.2%201.2%200%200%200%2032.54%2046.07%20L58.54%2033.07%20A1.2%201.2%200%200%200%2058.54%2030.93%20L51.92%2027.62%20L33.43%2036.86%20A3.2%203.2%200%200%201%2030.57%2036.86%20Z'/%3E%3Cpath%20fill='%23ffffff'%20d='M12.08%2038.62%20L5.46%2041.93%20A1.2%201.2%200%200%200%205.46%2044.07%20L31.46%2057.07%20A1.2%201.2%200%200%200%2032.54%2057.07%20L58.54%2044.07%20A1.2%201.2%200%200%200%2058.54%2041.93%20L51.92%2038.62%20L33.43%2047.86%20A3.2%203.2%200%200%201%2030.57%2047.86%20Z'/%3E%3C/g%3E%3C/svg%3E">
 
 <!-- Both typefaces are served from this origin, never from Google Fonts (CI
      fails on that host name anywhere in this file, comments included):
      an external font request would hand the visitor's IP to a third party and
-     cost the site its consent-free operation. All three files are preloaded:
-     each is on screen in the first viewport, and without the hint the browser
-     only finds them once it has parsed the CSS that asks for them, which is one
+     cost the site its consent-free operation. Both files are preloaded: each
+     is on screen in the first viewport, and without the hint the browser only
+     finds them once it has parsed the CSS that asks for them, which is one
      swap-flash per file. Keep this list and the @font-face rules below in step;
      a preload nobody uses is a wasted download. -->
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/ibm-plex-mono-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* IBM Plex Mono and IBM Plex Sans — © 2017 IBM Corp., Reserved Font Name
-     "Plex", https://github.com/IBM/plex
+  /* Inter — Copyright 2016 The Inter Project Authors, https://github.com/rsms/inter
+     SIL Open Font License 1.1, shipped alongside at /fonts/Inter-OFL.txt.
+     The variable latin file (weights 100 to 900) of @fontsource-variable/inter
+     5.3.0, as the pklnx design system 0.4.0 ships it, unmodified; the
+     unicode-range is the design system's. See fonts/README.md. */
+  @font-face {
+    font-family: "Inter";
+    src: url("/fonts/inter-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                   U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                   U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  /* IBM Plex Mono — © 2017 IBM Corp., Reserved Font Name "Plex",
+     https://github.com/IBM/plex
      SIL Open Font License 1.1, shipped alongside at /fonts/OFL-IBMPlex.txt.
-     IBM's own Latin1 split files, unmodified (the Reserved Font Name rules out
-     subsetting them ourselves); see fonts/README.md. */
+     IBM's own Latin1 split file, unmodified (the Reserved Font Name rules out
+     subsetting it ourselves); see fonts/README.md. */
   @font-face {
     font-family: "IBM Plex Mono";
     src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
@@ -34,117 +49,133 @@
     font-display: swap;
   }
 
-  @font-face {
-    font-family: "IBM Plex Mono";
-    src: url("/fonts/ibm-plex-mono-600.woff2") format("woff2");
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: "IBM Plex Sans";
-    src: url("/fonts/ibm-plex-sans-400.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  /* Tokens from the pklnx.space design system (Carbon v11, G100 theme),
-     under their Carbon names and values — the same set pklnx/root uses. */
+  /* Tokens of the pklnx design system's foundation (0.4.0, theme/pklnx.css),
+     under their --pklnx-* names and DARK values, only the ones this page uses
+     — the same set pklnx/root uses, minus its row highlight. The page is dark
+     only: no light values, no prefers-color-scheme switch.
+     Contrast on ground / surface (WCAG): text 15.63 / 12.80,
+     text-secondary 7.61 / 6.24, accent and focus 6.79 / 5.56, star 6.19 on
+     ground. */
   :root {
-    --background:         #161616;
-    --border-subtle-00:   #393939;  /* rules: header, footer, the prompt blocks */
-    --text-primary:       #f4f4f4;  /* wordmark, values, prompts */
-    --text-secondary:     #c6c6c6;  /* every dimmed text, 12 px included: 10.6:1 */
-    --link-primary:       #be95ff;  /* links: 7.7:1 */
-    --link-primary-hover: #d4bbff;
-    --focus:              #ffffff;
-    --star:               #a56eff;  /* the star, the $ sigils; never a control */
+    color-scheme: dark;
 
-    --spacing-03: 0.5rem;
-    --spacing-04: 0.75rem;
-    --spacing-05: 1rem;
-    --spacing-06: 1.5rem;
-    --spacing-07: 2rem;
-    --spacing-09: 3rem;
-    --spacing-10: 4rem;
-    --spacing-11: 5rem;
+    --pklnx-ground:         #1c1c1e;
+    --pklnx-surface:        #2c2c2e;  /* the cards under the prompts */
+    --pklnx-separator:      rgba(255, 255, 255, 0.09);  /* hairlines */
+    --pklnx-text:           #f5f5f7;
+    --pklnx-text-secondary: #adadb2;
+    --pklnx-accent:         #9e99f9;  /* links */
+    --pklnx-focus:          #9e99f9;
+    --pklnx-star:           #9791f1;  /* the mark, the $ sigils; never a control */
+    --pklnx-shadow-card:    none;     /* dark: the surface alone sets a card apart */
 
-    /* Carbon's stacks: the self-hosted faces first, system fonts behind them
-       for the moment before they load (font-display: swap). */
-    --font-mono: "IBM Plex Mono", "Menlo", "DejaVu Sans Mono",
-                 "Bitstream Vera Sans Mono", Courier, monospace;
-    --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont,
-                 ".SFNSText-Regular", sans-serif;
+    --pklnx-radius-s:  8px;
+    --pklnx-radius-xl: 16px;
+
+    --pklnx-space-2:  2px;
+    --pklnx-space-6:  6px;
+    --pklnx-space-8:  8px;
+    --pklnx-space-10: 10px;
+    --pklnx-space-12: 12px;
+    --pklnx-space-16: 16px;
+    --pklnx-space-24: 24px;
+    --pklnx-space-32: 32px;
+    --pklnx-space-40: 40px;
+    --pklnx-space-60: 60px;
+
+    --pklnx-size-control: 36px;
+    --pklnx-size-icon-s:  16px;
+    --pklnx-size-header:  56px;
+    --pklnx-focus-width:  2px;
+    --pklnx-focus-offset: 2px;
+
+    /* The self-hosted faces first, system fonts behind them for the moment
+       before they load (font-display: swap). */
+    --pklnx-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+                       "Segoe UI", Roboto, sans-serif;
+    --pklnx-font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  /* The foundation's compact layout (max-width: 640px). */
+  @media (max-width: 40rem) {
+    :root { --pklnx-size-header: 54px; }
   }
 
   * { box-sizing: border-box; }
 
   html, body { margin: 0; padding: 0; }
 
+  /* pklnx-body */
   body {
     min-height: 100vh;
     min-height: 100svh;
     display: grid;
     grid-template-rows: auto 1fr auto;
-    gap: var(--spacing-09);
-    padding: var(--spacing-07) var(--spacing-05);
-    background: var(--background);
-    color: var(--text-primary);
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.5;
+    gap: var(--pklnx-space-40);
+    padding: 0 var(--pklnx-space-16) var(--pklnx-space-32);
+    background: var(--pklnx-ground);
+    color: var(--pklnx-text);
+    font-family: var(--pklnx-font-sans);
+    font-size: 15px;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
     -webkit-text-size-adjust: 100%;
   }
 
-  /* Carbon's grid: 16 px page margin on a phone, 32 px from the md breakpoint. */
-  @media (min-width: 42rem) {
-    body { padding: var(--spacing-09) var(--spacing-07); }
+  /* 16 px page margin on a phone, 32 px from the compact breakpoint up. */
+  @media (min-width: 40.0625rem) {
+    body {
+      gap: var(--pklnx-space-60);
+      padding: 0 var(--pklnx-space-32) var(--pklnx-space-40);
+    }
   }
 
-  /* Carbon Link: link-primary, underlined on hover, 1 px focus outline. */
-  a { color: var(--link-primary); text-decoration: none; }
-  a:hover {
-    color: var(--link-primary-hover);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  /* Links are the accent, underlined under the pointer. */
+  a { color: var(--pklnx-accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* The library's focus ring: 2 px focus colour, outside. */
+  a:focus-visible {
+    outline: var(--pklnx-focus-width) solid var(--pklnx-focus);
+    outline-offset: var(--pklnx-focus-offset);
+    border-radius: 2px;
   }
-  a:focus-visible { outline: 1px solid var(--focus); }
 
   /* Grid items default to min-width: auto, so a single unbreakable row — the
      eyebrow below is the long one — would widen the whole page and hand the
      phone a horizontal scrollbar. */
   header, main, footer { min-width: 0; }
 
-  /* Every logo path takes its color from here, so the tokens stay the single
-     source. Text and bracket in text-primary, the star in star. */
-  .ink  { fill: var(--text-primary); }
-  .star { fill: var(--star); }
+  /* Every logo path takes its colour from here, so the tokens stay the single
+     source. Wordmark text and bracket in text, the mark in star. */
+  .ink  { fill: var(--pklnx-text); }
+  .star { fill: var(--pklnx-star); }
 
   /* --- Header ------------------------------------------------------------ */
 
+  /* The AppHeader's bar: size-header high, a separator hairline below. Not
+     sticky and not translucent: nothing scrolls under it on a page this short. */
   header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--spacing-06);
-    padding-bottom: var(--spacing-05);
-    border-bottom: 1px solid var(--border-subtle-00);
+    gap: var(--pklnx-space-12);
+    min-height: var(--pklnx-size-header);
+    border-bottom: 1px solid var(--pklnx-separator);
   }
 
-  /* The mark is a control here, so it takes Carbon's 2 px focus inside. */
+  /* The mark is a control here: its ring keeps radius-s. */
   header a { display: block; }
-  header a:focus-visible { outline-width: 2px; outline-offset: -2px; }
+  header a:focus-visible { border-radius: var(--pklnx-radius-s); }
 
   .mark { display: block; width: 32px; height: 32px; }
 
-  /* label-01 */
+  /* pklnx-footnote */
   .eyebrow {
-    font-size: 0.75rem;
-    line-height: 1.33333;
-    letter-spacing: 0.32px;
-    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: 0;
+    color: var(--pklnx-text-secondary);
     white-space: nowrap;
   }
 
@@ -160,22 +191,22 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: var(--spacing-10);
+    gap: var(--pklnx-space-40);
     max-width: 50rem;
   }
 
-  @media (min-width: 42rem) {
-    main { gap: var(--spacing-11); }
+  @media (min-width: 40.0625rem) {
+    main { gap: var(--pklnx-space-60); }
   }
 
-  .hero { display: flex; flex-direction: column; gap: var(--spacing-07); }
+  .hero { display: flex; flex-direction: column; gap: var(--pklnx-space-24); }
 
   h1 { margin: 0; line-height: 0; }
 
   /* The wordmark is drawn as paths, so it looks the same whether or not the
-     webfont has arrived. Its viewBox is 414.9 units wide against the 715.4 of
-     the pklnx.space wordmark; the clamp is that one's scaled by the same
-     ratio, so both set the letters at the same height. */
+     webfont has arrived. Its viewBox is 414.9 units wide; the clamp sets
+     1.099 px per unit at most, the scale of the pklnx.space wordmark on
+     pklnx/root, so both set the letters at the same height. */
   .wordmark {
     display: block;
     width: clamp(156px, 43vw, 456px);
@@ -183,105 +214,134 @@
     height: auto;
   }
 
-  /* body-02 */
+  /* pklnx-body-large */
   .tagline {
     margin: 0;
     max-width: 68ch;
-    color: var(--text-secondary);
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: var(--pklnx-text-secondary);
     text-wrap: pretty;
   }
 
   /* --- Prompt blocks ------------------------------------------------------ */
 
-  .block { display: flex; flex-direction: column; gap: var(--spacing-05); }
+  .block { display: flex; flex-direction: column; gap: var(--pklnx-space-8); }
 
-  /* The design system's prompt style; its smaller step on a phone, where
-     "$ whois -a hermes" would otherwise fill the whole 320 px line. */
+  /* The shell prompt, kept as recognition: one small pklnx-code line above
+     its card, the $ in star. */
   .prompt {
     display: flex;
     align-items: baseline;
-    gap: var(--spacing-04);
+    gap: var(--pklnx-space-8);
     margin: 0;
-    font-family: var(--font-mono);
-    font-size: 1.75rem;
-    line-height: 1.28572;
-    font-weight: 600;
+    padding: 0 var(--pklnx-space-16);
+    font-family: var(--pklnx-font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--pklnx-text-secondary);
   }
-  .prompt .sigil { color: var(--star); }
+  .prompt .sigil { color: var(--pklnx-star); }
 
-  @media (max-width: 40rem) {
-    .prompt { font-size: 1.25rem; line-height: 1.4; }
-  }
-
-  .body {
+  /* A Card: surface, radius-xl, shadow-card, text in text. Its content is
+     inset by 6 px, as the rows of the service list on pklnx/root. */
+  .card {
     margin: 0;
-    padding-left: var(--spacing-06);
-    border-left: 1px solid var(--border-subtle-00);
+    padding: var(--pklnx-space-6);
+    background: var(--pklnx-surface);
+    border-radius: var(--pklnx-radius-xl);
+    box-shadow: var(--pklnx-shadow-card);
+    color: var(--pklnx-text);
   }
 
-  /* Command output, so mono (code-02).
+  /* The whois output as the List's rows (8 px 10 px, pklnx-row), a separator
+     hairline between rows, inset like the message list's.
      minmax(0, 1fr) rather than 1fr: an fr track's automatic minimum is
      min-content, and "hermes.pklnx.space" is one unbreakable word — at 320 px
      that holds the column open and pushes the page sideways. overflow-wrap
      lets the address break instead of spilling out. */
-  .facts {
+  .fact {
+    position: relative;
     display: grid;
-    grid-template-columns: 11ch minmax(0, 1fr);
-    gap: var(--spacing-03) var(--spacing-06);
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    line-height: 1.42857;
-    letter-spacing: 0.32px;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    column-gap: var(--pklnx-space-12);
+    align-items: baseline;
+    min-height: var(--pklnx-size-control);
+    padding: var(--pklnx-space-8) var(--pklnx-space-10);
+    font-size: 14.5px;
+    line-height: 1.45;
+    letter-spacing: 0;
     overflow-wrap: anywhere;
   }
-  .facts dt { color: var(--text-secondary); }
-  .facts dd { margin: 0; }
-
-  /* On a phone the 11ch label column leaves the values a dozen characters and
-     the address breaks over four lines. Below 30 rem each label sits above its
-     value instead. */
-  @media (max-width: 30rem) {
-    .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .facts dd + dt { margin-top: var(--spacing-04); }
-    .body { padding-left: var(--spacing-05); }
+  .fact + .fact::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: var(--pklnx-space-10);
+    right: var(--pklnx-space-10);
+    height: 1px;
+    background: var(--pklnx-separator);
   }
 
-  /* body-02 */
+  /* The field labels are labels, so Inter: pklnx-footnote in text-secondary. */
+  .fact dt {
+    font-size: 13px;
+    color: var(--pklnx-text-secondary);
+  }
+  .fact dd { margin: 0; }
+
+  /* Hosts, addresses and the number stay Plex Mono (pklnx-code). */
+  .code {
+    font-family: var(--pklnx-font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* On a phone the label column leaves the values too little room. Below
+     30 rem each label sits above its value instead. */
+  @media (max-width: 30rem) {
+    .fact { grid-template-columns: minmax(0, 1fr); row-gap: var(--pklnx-space-2); }
+  }
+
+  /* pklnx-body, reading line height */
   .motd {
+    margin: 0;
+    padding: var(--pklnx-space-8) var(--pklnx-space-10);
     max-width: 68ch;
-    color: var(--text-secondary);
+    line-height: 1.6;
     text-wrap: pretty;
   }
 
   /* --- Footer ------------------------------------------------------------- */
 
-  /* code-01: the footer only holds host names. */
+  /* pklnx-code: the footer only holds host names. */
   footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: var(--spacing-06);
-    padding-top: var(--spacing-05);
-    border-top: 1px solid var(--border-subtle-00);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1.33333;
-    letter-spacing: 0.32px;
-    color: var(--text-secondary);
+    gap: var(--pklnx-space-24);
+    padding-top: var(--pklnx-space-16);
+    border-top: 1px solid var(--pklnx-separator);
+    font-family: var(--pklnx-font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--pklnx-text-secondary);
   }
   footer a {
     display: inline-flex;
     align-items: center;
-    gap: var(--spacing-03);
-    color: var(--text-secondary);
+    gap: var(--pklnx-space-6);
   }
 
   /* Carbon icon (Arrow left), 16 px next to text, filled in currentColor. */
   .icon {
     flex: none;
-    width: 16px;
-    height: 16px;
+    width: var(--pklnx-size-icon-s);
+    height: var(--pklnx-size-icon-s);
     fill: currentColor;
   }
 </style>
@@ -289,10 +349,13 @@
 <body>
 
 <header>
+  <!-- The design system's mark (pklnx-mark-dark.svg): three stacked plates,
+       flat in the star colour. -->
   <a href="https://pklnx.space" aria-label="pklnx.space">
     <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-      <path class="ink" d="M5.5 24.5 L5.5 51.5 L58.5 51.5 L58.5 24.5 L51.5 24.5 L51.5 44.5 L12.5 44.5 L12.5 24.5 Z"/>
-      <path class="star" d="M30.2 13 L33.8 13 L37.1 22.9 L47 26.2 L47 29.8 L37.1 33.1 L33.8 43 L30.2 43 L26.9 33.1 L17 29.8 L17 26.2 L26.9 22.9 Z"/>
+      <path class="star" d="M32.54 6.93 L58.54 19.93 A1.2 1.2 0 0 1 58.54 22.07 L32.54 35.07 A1.2 1.2 0 0 1 31.46 35.07 L5.46 22.07 A1.2 1.2 0 0 1 5.46 19.93 L31.46 6.93 A1.2 1.2 0 0 1 32.54 6.93 Z"/>
+      <path class="star" d="M12.08 27.62 L5.46 30.93 A1.2 1.2 0 0 0 5.46 33.07 L31.46 46.07 A1.2 1.2 0 0 0 32.54 46.07 L58.54 33.07 A1.2 1.2 0 0 0 58.54 30.93 L51.92 27.62 L33.43 36.86 A3.2 3.2 0 0 1 30.57 36.86 Z"/>
+      <path class="star" d="M12.08 38.62 L5.46 41.93 A1.2 1.2 0 0 0 5.46 44.07 L31.46 57.07 A1.2 1.2 0 0 0 32.54 57.07 L58.54 44.07 A1.2 1.2 0 0 0 58.54 41.93 L51.92 38.62 L33.43 47.86 A3.2 3.2 0 0 1 30.57 47.86 Z"/>
     </svg>
   </a>
   <!-- Hidden from assistive technology: the intro and the whois block say the
@@ -304,9 +367,9 @@
 
   <section class="hero">
     <!-- The wordmark: "hermes" in IBM Plex Mono Bold inside the space-bar
-         bracket of the pklnx.space logo, on the same grid as that wordmark
-         (60-unit advance, bracket 34 units past the glyph bounds, same depth).
-         Paths generated from IBM Plex Mono; see README. -->
+         bracket of the earlier pklnx.space logo (60-unit advance, bracket 34
+         units past the glyph bounds). Paths generated from IBM Plex Mono and
+         kept unchanged; only their colour follows the foundation. See README. -->
     <h1>
       <svg class="wordmark" viewBox="-27.5 -72 414.9 112.5" role="img" aria-label="hermes">
         <path class="ink" d="M6.5 -74H21.3V-42.2H21.9Q22.8 -44.4 24.1 -46.3Q25.4 -48.2 27.25 -49.65Q29.1 -51.1 31.55 -51.95Q34 -52.8 37.1 -52.8Q40.8 -52.8 43.9 -51.55Q47 -50.3 49.2 -47.8Q51.4 -45.3 52.65 -41.7Q53.9 -38.1 53.9 -33.4V0H39.1V-31.4Q39.1 -41.4 30.4 -41.4Q28.7 -41.4 27.05 -40.95Q25.4 -40.5 24.1 -39.55Q22.8 -38.6 22.05 -37.2Q21.3 -35.8 21.3 -33.9V0H6.5Z M91.4 1.2Q78.4 1.2 71.7 -6Q65 -13.2 65 -25.6Q65 -31.9 66.75 -36.95Q68.5 -42 71.75 -45.55Q75 -49.1 79.65 -50.95Q84.3 -52.8 90.1 -52.8Q95.9 -52.8 100.5 -50.95Q105.1 -49.1 108.3 -45.7Q111.5 -42.3 113.25 -37.45Q115 -32.6 115 -26.6V-22.2H79.7V-21.3Q79.7 -16.3 82.8 -13.25Q85.9 -10.2 91.9 -10.2Q96.5 -10.2 99.8 -11.95Q103.1 -13.7 105.5 -16.6L113.5 -7.9Q110.5 -4.2 105.1 -1.5Q99.7 1.2 91.4 1.2ZM90.2 -42.2Q85.4 -42.2 82.55 -39.25Q79.7 -36.3 79.7 -31.3V-30.5H100.5V-31.3Q100.5 -36.4 97.75 -39.3Q95 -42.2 90.2 -42.2Z M127.4 -11.5H139.3V-40.1H127.4V-51.6H154.1V-37H154.8Q155.5 -39.8 156.75 -42.45Q158 -45.1 159.95 -47.15Q161.9 -49.2 164.7 -50.4Q167.5 -51.6 171.3 -51.6H176.2V-38H165.2Q159.7 -38 156.9 -34.75Q154.1 -31.5 154.1 -26.8V-11.5H167V0H127.4Z M183 0V-51.6H194.9V-44H195.6Q196.8 -47.6 199.05 -50.2Q201.3 -52.8 205.4 -52.8Q212.9 -52.8 214.6 -44H215.2Q215.8 -45.8 216.7 -47.4Q217.6 -49 218.9 -50.2Q220.2 -51.4 222 -52.1Q223.8 -52.8 226.2 -52.8Q237 -52.8 237 -36.9V0H225.1V-35.4Q225.1 -39 223.85 -40.45Q222.6 -41.9 220.6 -41.9Q218.7 -41.9 217.35 -40.65Q216 -39.4 216 -36.8V0H204V-35.4Q204 -39 202.85 -40.45Q201.7 -41.9 199.7 -41.9Q197.7 -41.9 196.3 -40.65Q194.9 -39.4 194.9 -36.8V0Z M271.4 1.2Q258.4 1.2 251.7 -6Q245 -13.2 245 -25.6Q245 -31.9 246.75 -36.95Q248.5 -42 251.75 -45.55Q255 -49.1 259.65 -50.95Q264.3 -52.8 270.1 -52.8Q275.9 -52.8 280.5 -50.95Q285.1 -49.1 288.3 -45.7Q291.5 -42.3 293.25 -37.45Q295 -32.6 295 -26.6V-22.2H259.7V-21.3Q259.7 -16.3 262.8 -13.25Q265.9 -10.2 271.9 -10.2Q276.5 -10.2 279.8 -11.95Q283.1 -13.7 285.5 -16.6L293.5 -7.9Q290.5 -4.2 285.1 -1.5Q279.7 1.2 271.4 1.2ZM270.2 -42.2Q265.4 -42.2 262.55 -39.25Q259.7 -36.3 259.7 -31.3V-30.5H280.5V-31.3Q280.5 -36.4 277.75 -39.3Q275 -42.2 270.2 -42.2Z M329.4 1.2Q320.8 1.2 314.45 -1.4Q308.1 -4 304.9 -8.5L313.2 -16.2Q316.2 -12.9 320.25 -11.05Q324.3 -9.2 329.5 -9.2Q333.9 -9.2 336.4 -10.55Q338.9 -11.9 338.9 -14.7Q338.9 -16.9 337.2 -17.75Q335.5 -18.6 332.5 -19.1L324.2 -20.4Q320.7 -20.9 317.7 -21.95Q314.7 -23 312.5 -24.8Q310.3 -26.6 309 -29.2Q307.7 -31.8 307.7 -35.5Q307.7 -43.6 313.9 -48.2Q320.1 -52.8 331.3 -52.8Q338.9 -52.8 344.25 -50.75Q349.6 -48.7 352.8 -44.9L345.4 -36.5Q343.1 -39 339.5 -40.7Q335.9 -42.4 330.8 -42.4Q322.2 -42.4 322.2 -37.2Q322.2 -34.9 323.9 -34.05Q325.6 -33.2 328.6 -32.7L336.8 -31.4Q340.3 -30.9 343.3 -29.85Q346.3 -28.8 348.55 -27Q350.8 -25.2 352.1 -22.6Q353.4 -20 353.4 -16.3Q353.4 -8.2 347.15 -3.5Q340.9 1.2 329.4 1.2Z"/>
@@ -321,11 +384,11 @@
       <span class="sigil" aria-hidden="true">$</span>
       <span>whois hermes</span>
     </h2>
-    <dl class="body facts">
-      <dt>host</dt><dd>hermes.pklnx.space</dd>
-      <dt>dienst</dt><dd>E-Mail (SMTP · IMAP)</dd>
-      <dt>herkunft</dt><dd>Griech. Hermes — Bote, Wegbereiter, Übermittler</dd>
-      <dt>betreiber</dt><dd><a href="https://pklnx.space">pklnx.space</a></dd>
+    <dl class="card">
+      <div class="fact"><dt>host</dt><dd class="code">hermes.pklnx.space</dd></div>
+      <div class="fact"><dt>dienst</dt><dd>E-Mail (SMTP · IMAP)</dd></div>
+      <div class="fact"><dt>herkunft</dt><dd>Griech. Hermes — Bote, Wegbereiter, Übermittler</dd></div>
+      <div class="fact"><dt>betreiber</dt><dd class="code"><a href="https://pklnx.space">pklnx.space</a></dd></div>
     </dl>
   </section>
 
@@ -334,11 +397,11 @@
       <span class="sigil" aria-hidden="true">$</span>
       <span>whois -a hermes</span>
     </h2>
-    <dl class="body facts">
-      <dt>name</dt><dd>Patrick Klein</dd>
-      <dt>anschrift</dt><dd>An der Heideblume 3, 59558 Lippstadt</dd>
-      <dt>e-mail</dt><dd><a href="mailto:postmaster@pklnx.space">postmaster@pklnx.space</a></dd>
-      <dt>telefon</dt><dd><a href="tel:+4915679752580">+49 1567 9752580</a></dd>
+    <dl class="card">
+      <div class="fact"><dt>name</dt><dd>Patrick Klein</dd></div>
+      <div class="fact"><dt>anschrift</dt><dd>An der Heideblume 3, 59558 Lippstadt</dd></div>
+      <div class="fact"><dt>e-mail</dt><dd class="code"><a href="mailto:postmaster@pklnx.space">postmaster@pklnx.space</a></dd></div>
+      <div class="fact"><dt>telefon</dt><dd class="code"><a href="tel:+4915679752580">+49 1567 9752580</a></dd></div>
     </dl>
   </section>
 
@@ -347,7 +410,9 @@
       <span class="sigil" aria-hidden="true">$</span>
       <span>cat /etc/motd</span>
     </h2>
-    <p class="body motd">„Was ihm anvertraut wird, kommt an.“ — Zugang nur für eingerichtete Konten. Anfragen an den Betreiber.</p>
+    <div class="card">
+      <p class="motd">„Was ihm anvertraut wird, kommt an.“ — Zugang nur für eingerichtete Konten. Anfragen an den Betreiber.</p>
+    </div>
   </section>
 
 </main>
