@@ -46,7 +46,7 @@ for mail dispatch, and a `cat /etc/motd` card, each under its shell prompt.
 | Element     | Text                                             |
 |-------------|--------------------------------------------------|
 | Header      | logo mark (links to `pklnx.space`) · `Mail-Server · pklnx.space` |
-| Wordmark    | `hermes` in the space-bar bracket (inline SVG)   |
+| Wordmark    | `hermes` in IBM Plex Mono SemiBold (inline SVG)  |
 | `host`      | `hermes.pklnx.space`                             |
 | `dienst`    | `E-Mail (SMTP · IMAP)`                           |
 | `herkunft`  | `Griech. Hermes — Bote, Wegbereiter, Übermittler` |
@@ -97,14 +97,15 @@ voice.
   `pklnx-code`), the prompts and the footer.
 - **Cards and rows:** each block is a Card (`surface`, `radius-xl`, no shadow on dark); the
   `whois` facts are List rows (8 px 10 px, a hairline between rows), label beside value.
-- **Wordmark:** `hermes` in IBM Plex Mono Bold inside the space-bar bracket of the earlier
-  pklnx.space logo, as inline SVG paths, so it renders the same with or without the webfont.
-  Its paths stay as they are; only its colour follows the foundation (`.ink` is
-  `--pklnx-text`). It was built like the design system's wordmark of that time
-  (`scripts/build_logo.py` there): 60-unit advance, bracket 8.5 units thick and 34 units
-  outside the glyph bounds, viewBox `-27.5 -72 414.9 112.5`. Its CSS clamp sets the same
-  px-per-unit scale as the pklnx.space wordmark on root, so both stand at the same letter
-  height. Generate new paths from IBM Plex Mono rather than drawing them by hand.
+- **Wordmark:** `hermes` in IBM Plex Mono SemiBold as inline SVG paths, so it renders the
+  same with or without the webfont, built the way the design system's 0.4.0
+  `scripts/build_logo.py` builds the pklnx wordmark, without the star: 100-unit font size,
+  59-unit pitch (0.6 em advance, −0.01 em letter-spacing), baseline at y = 0, viewBox the
+  tight box of the glyphs, `7.5 -74 340.6 75.2`. Its colour comes only from `.ink`
+  (`--pklnx-text`). Its CSS clamp, `clamp(128px, 35.2vw, 374.4px)`, is root's
+  `clamp(236px, 65vw, 691px)` scaled by 340.6 / 628.6 units, so both wordmarks stand at the
+  same letter height (at most 1.0992 px per unit). Regenerate the paths (below) rather than
+  drawing them by hand.
 - **Mark and favicon:** the design system's current `pklnx-mark-dark.svg` (three stacked
   plates in the star colour) and `pklnx-favicon.svg`, paths unchanged.
 - Focus is the library's 2 px ring in the focus colour, outside every link; Carbon icons
@@ -112,6 +113,53 @@ voice.
 - Below 40 rem the header's eyebrow is dropped; below 30 rem the `whois` labels stack above
   their values. `header, main, footer { min-width: 0 }` and the `minmax(0, 1fr)` value
   column keep the page from scrolling sideways at 320 px.
+
+### Regenerating the wordmark
+
+The paths come from `IBMPlexMono-SemiBold.woff2` of `@ibm/plex-mono` 2.5.0, the file the
+design system's `scripts/build_logo.py` reads, with fontTools and brotli at the versions of
+the design system's `scripts/requirements-logo.txt` (fonttools 4.68.0, brotli 1.2.1):
+
+```sh
+npm pack @ibm/plex-mono@2.5.0 && mkdir mono && tar xzf ibm-plex-mono-2.5.0.tgz -C mono
+python3 -m venv venv
+venv/bin/pip install --require-hashes --only-binary :all: \
+  -r <design-system>/scripts/requirements-logo.txt
+venv/bin/python hermes_wordmark.py mono/package/fonts/complete/woff2/IBMPlexMono-SemiBold.woff2
+```
+
+`hermes_wordmark.py` is not kept in the repository; it is this:
+
+```python
+import math, sys
+from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.boundsPen import BoundsPen
+
+fmt = lambda v: ("%.2f" % v).rstrip("0").rstrip(".")
+font = TTFont(sys.argv[1])
+gs, cmap = font.getGlyphSet(), font.getBestCmap()
+scale = 100 / font["head"].unitsPerEm                # 100-unit font size
+pitch = font["hmtx"]["zero"][0] * scale - 1          # 59: 0.6 em advance, -0.01 em tracking
+paths, box = [], [math.inf, math.inf, -math.inf, -math.inf]
+for i, ch in enumerate("hermes"):
+    t = (scale, 0, 0, -scale, i * pitch, 0)          # baseline at y = 0
+    pen, bpen = SVGPathPen(gs, ntos=fmt), BoundsPen(gs)
+    gs[cmap[ord(ch)]].draw(TransformPen(pen, t))
+    gs[cmap[ord(ch)]].draw(TransformPen(bpen, t))
+    paths.append(pen.getCommands())
+    box = [min(box[0], bpen.bounds[0]), min(box[1], bpen.bounds[1]),
+           max(box[2], bpen.bounds[2]), max(box[3], bpen.bounds[3])]
+x0, y0 = math.floor(box[0] * 100 + 1e-9) / 100, math.floor(box[1] * 100 + 1e-9) / 100
+x1, y1 = math.ceil(box[2] * 100 - 1e-9) / 100, math.ceil(box[3] * 100 - 1e-9) / 100
+print(f'viewBox="{fmt(x0)} {fmt(y0)} {fmt(x1 - x0)} {fmt(y1 - y0)}"')
+print(f'd="{" ".join(paths)}"')
+```
+
+It prints the `viewBox` and the `d` of the one `<path class="ink">` in `index.html`; paste
+both unchanged. A new viewBox width also means a new clamp: scale root's
+`clamp(236px, 65vw, 691px)` by the new width over 628.6.
 
 ## Deployment
 

@@ -7,8 +7,7 @@ Auto-loaded by Claude Code at the start of each session.
 
 A static **single-page landing site** for **`hermes.pklnx.space`**, the private
 mail server of `pklnx.space`. The page is a name plate for the host in the
-pklnx.space brand: logo mark, the `hermes` wordmark in the space-bar bracket,
-one line on the name's origin, the `whois hermes` and `whois -a hermes` fact
+pklnx.space brand: logo mark, the `hermes` wordmark, one line on the name's origin, the `whois hermes` and `whois -a hermes` fact
 cards, a `cat /etc/motd` card, footer — each card under its shell prompt, kept
 from the earlier terminal look.
 
@@ -134,17 +133,20 @@ Icons are Carbon icons (32 grid, filled, `currentColor`) at 16 px.
 **The logo is inline SVG, not text.** The header mark (three stacked plates) is
 the design system's current `pklnx-mark-dark.svg`, paths unchanged, flat in the
 star colour, and links back to `pklnx.space`. The wordmark is `hermes` in IBM
-Plex Mono Bold inside the space-bar bracket of the earlier pklnx.space logo,
-generated like the design system's wordmark of that time (`scripts/build_logo.py`
-there: 100-unit font size, so a 60-unit advance; bracket 8.5 units thick, 34
-units outside the glyph bounds, tips at y = −6, inner edge y = 32, outer 40.5).
-**Its paths stay as they are** (maintainer decision); only their colour follows
-the foundation, through the `.ink` class (`--pklnx-text`); `.star` is
-`--pklnx-star`. viewBox `-27.5 -72 414.9 112.5`; the clamp sets at most
-1.099 px per unit, the scale of the pklnx.space wordmark on `pklnx/root`, so
-both set their letters at the same height. Do not retype the wordmark as live
-text or redraw the paths by hand — regenerate them from `@ibm/plex-mono` 2.5.0
-(`fonts/complete/woff2/IBMPlexMono-Bold.woff2`) with fontTools. The favicon is
+Plex Mono SemiBold, built exactly the way the design system's 0.4.0
+`scripts/build_logo.py` builds the pklnx wordmark, minus its star (maintainer
+decision, 2026-11-30): 100-unit font size, a pitch of 59 units (the 60-unit
+advance with −0.01 em letter-spacing), baseline at y = 0, all six glyphs in one
+path, viewBox the glyphs' tight box rounded outwards to two decimals:
+`7.5 -74 340.6 75.2`. No bracket, no star. Its fill comes only from the `.ink`
+class (`--pklnx-text`); `.star` (`--pklnx-star`) is the mark's. The clamp
+`clamp(128px, 35.2vw, 374.4px)` is root's `clamp(236px, 65vw, 691px)` scaled
+from its 628.6-unit viewBox to this 340.6-unit one, so at most 1.0992 px per
+unit and both wordmarks set their letters at the same height (x-height 56.7 px
+at 1280 px on both pages). Do not retype the wordmark as live text or redraw the
+paths by hand — regenerate them from `@ibm/plex-mono` 2.5.0
+(`fonts/complete/woff2/IBMPlexMono-SemiBold.woff2`) with fontTools; the script
+and the command are in `README.md`, "Regenerating the wordmark". The favicon is
 the design system's `pklnx-favicon.svg` as a `data:` URI; `theme-color` is the
 ground.
 
@@ -191,7 +193,7 @@ The page keeps the order and wording of the terminal transcript it was:
 | Element     | Text                                              |
 |-------------|---------------------------------------------------|
 | Header      | logo mark (links to `pklnx.space`) · eyebrow `Mail-Server · pklnx.space` |
-| Wordmark    | `hermes` in the space-bar bracket (inline SVG)    |
+| Wordmark    | `hermes` in IBM Plex Mono SemiBold (inline SVG)   |
 | Intro       | one line on the name: the messenger of the gods    |
 | `host`      | `hermes.pklnx.space`                              |
 | `dienst`    | `E-Mail (SMTP · IMAP)`                            |
