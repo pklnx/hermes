@@ -31,14 +31,14 @@ is the design system's, byte for byte.
 
 | File                      | Face                                  | Used for                                              |
 |---------------------------|---------------------------------------|-------------------------------------------------------|
-| `inter-latin.woff2`       | Inter, variable (weights 100 to 900), latin | eyebrow, intro, `whois` labels and prose values, motd |
-| `ibm-plex-mono-400.woff2` | IBM Plex Mono Regular                 | the `$` prompts, host, address and phone values, footer |
+| `inter-latin.woff2`       | Inter, variable (weights 100 to 900), latin | eyebrow, intro, section headers, field labels and values, Hinweis |
+| `ibm-plex-mono-400.woff2` | IBM Plex Mono Regular                 | host names only: title, `Host` and `Betreiber` values, footer |
 | `Inter-OFL.txt`           | licence for Inter                     |                                                       |
 | `OFL-IBMPlex.txt`         | licence for IBM Plex Mono             |                                                       |
 
-The logo is not set in a webfont at all: the mark comes from the design system's
-logo files, and the `hermes` wordmark is generated from IBM Plex Mono SemiBold. Both
-are inline SVG, so they look the same before the fonts arrive.
+The logo is not set in a webfont at all: the lockup comes from the design
+system's logo files (converted from IBM Plex Mono there) as inline SVG, so it
+looks the same before the fonts arrive.
 
 **Inter** is `project/fonts/Inter-Latin.woff2` of the pklnx design system
 **0.4.0**, which copies it byte for byte from `@fontsource-variable/inter`

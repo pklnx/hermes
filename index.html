@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hermes</title>
-<meta name="description" content="hermes — Privater Mail-Server von pklnx.space">
+<meta name="description" content="hermes.pklnx.space — Mail-Server von pklnx.space.">
 <meta name="theme-color" content="#1c1c1e">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%20role='img'%20aria-label='pklnx.space'%3E%3Ctitle%3Epklnx.space%3C/title%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%237a74e3'/%3E%3Cg%20transform='translate(8%208)%20scale(0.75)'%3E%3Cpath%20fill='%23ffffff'%20d='M32.54%206.93%20L58.54%2019.93%20A1.2%201.2%200%200%201%2058.54%2022.07%20L32.54%2035.07%20A1.2%201.2%200%200%201%2031.46%2035.07%20L5.46%2022.07%20A1.2%201.2%200%200%201%205.46%2019.93%20L31.46%206.93%20A1.2%201.2%200%200%201%2032.54%206.93%20Z'/%3E%3Cpath%20fill='%23ffffff'%20d='M12.08%2027.62%20L5.46%2030.93%20A1.2%201.2%200%200%200%205.46%2033.07%20L31.46%2046.07%20A1.2%201.2%200%200%200%2032.54%2046.07%20L58.54%2033.07%20A1.2%201.2%200%200%200%2058.54%2030.93%20L51.92%2027.62%20L33.43%2036.86%20A3.2%203.2%200%200%201%2030.57%2036.86%20Z'/%3E%3Cpath%20fill='%23ffffff'%20d='M12.08%2038.62%20L5.46%2041.93%20A1.2%201.2%200%200%200%205.46%2044.07%20L31.46%2057.07%20A1.2%201.2%200%200%200%2032.54%2057.07%20L58.54%2044.07%20A1.2%201.2%200%200%200%2058.54%2041.93%20L51.92%2038.62%20L33.43%2047.86%20A3.2%203.2%200%200%201%2030.57%2047.86%20Z'/%3E%3C/g%3E%3C/svg%3E">
@@ -60,13 +60,13 @@
     color-scheme: dark;
 
     --pklnx-ground:         #1c1c1e;
-    --pklnx-surface:        #2c2c2e;  /* the cards under the prompts */
+    --pklnx-surface:        #2c2c2e;  /* the cards */
     --pklnx-separator:      rgba(255, 255, 255, 0.09);  /* hairlines */
     --pklnx-text:           #f5f5f7;
     --pklnx-text-secondary: #adadb2;
     --pklnx-accent:         #9e99f9;  /* links */
     --pklnx-focus:          #9e99f9;
-    --pklnx-star:           #9791f1;  /* the mark, the $ sigils; never a control */
+    --pklnx-star:           #9791f1;  /* the lockup's plates and star; never a control */
     --pklnx-shadow-card:    none;     /* dark: the surface alone sets a card apart */
 
     --pklnx-radius-s:  8px;
@@ -155,7 +155,7 @@
   header, main, footer { min-width: 0; }
 
   /* Every logo path takes its colour from here, so the tokens stay the single
-     source. The wordmark in text, the mark in star. */
+     source. Wordmark letters in text; the plates and the lockup's star in star. */
   .ink  { fill: var(--pklnx-text); }
   .star { fill: var(--pklnx-star); }
 
@@ -172,11 +172,15 @@
     border-bottom: 1px solid var(--pklnx-separator);
   }
 
-  /* The mark is a control here: its ring keeps radius-s. */
+  /* The lockup is a control here: its ring keeps radius-s. */
   header a { display: block; }
   header a:focus-visible { border-radius: var(--pklnx-radius-s); }
 
-  .mark { display: block; width: 32px; height: 32px; }
+  /* The lockup (plates in front of the wordmark), 24 px high: its wordmark
+     then sets the letters at about 18 px, the size the AppHeader gives its
+     brand (pklnx-wordmark, 17 px), and the plates at 24 px. Width follows the
+     viewBox (838.03 x 134.41). */
+  .lockup { display: block; width: auto; height: 24px; }
 
   /* pklnx-footnote */
   .eyebrow {
@@ -187,44 +191,46 @@
     white-space: nowrap;
   }
 
-  /* Next to the mark on a phone the eyebrow is a squeeze, and the intro and
-     the whois block below say the same thing, so dropping it costs nothing. */
+  /* Next to the lockup on a phone the eyebrow is a squeeze, and the intro
+     below says the same thing, so dropping it costs nothing. */
   @media (max-width: 40rem) {
     .eyebrow { display: none; }
   }
 
   /* --- Main --------------------------------------------------------------- */
 
+  /* The content starts right under the header on every width. */
   main {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     gap: var(--pklnx-space-40);
     max-width: 50rem;
   }
 
-  @media (min-width: 40.0625rem) {
-    main { gap: var(--pklnx-space-60); }
+  .hero { display: flex; flex-direction: column; gap: var(--pklnx-space-12); }
+
+  /* pklnx-large-title (44 px, 36 px compact, line height 1.08, tracking
+     -0.03em) — but the title is a host name, so IBM Plex Mono, and at 400:
+     that is the only Plex Mono file shipped, and a 700 would be synthesised.
+     "hermes.pklnx.space" cannot break, so below the compact size the title
+     shrinks to fit: 18 glyphs of 0.6 em less the tracking are 10.26 em, the
+     page margins 32 px; 10.5 em leaves a little room. */
+  .title {
+    margin: 0;
+    font-family: var(--pklnx-font-mono);
+    font-size: 44px;
+    line-height: 1.08;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    color: var(--pklnx-text);
   }
 
-  .hero { display: flex; flex-direction: column; gap: var(--pklnx-space-24); }
-
-  h1 { margin: 0; line-height: 0; }
-
-  /* The wordmark is drawn as paths, so it looks the same whether or not the
-     webfont has arrived. Its viewBox is 340.6 units wide; the clamp sets
-     1.0992 px per unit at most, the scale of the pklnx.space wordmark on
-     pklnx/root (691 px over 628.6 units), so both set the letters at the same
-     height; the minimum and the vw share are scaled the same way. */
-  .wordmark {
-    display: block;
-    width: clamp(128px, 35.2vw, 374.4px);
-    max-width: 100%;
-    height: auto;
+  @media (max-width: 40rem) {
+    .title { font-size: min(36px, calc((100vw - 32px) / 10.5)); }
   }
 
   /* pklnx-body-large */
-  .tagline {
+  .intro {
     margin: 0;
     max-width: 68ch;
     font-size: 17px;
@@ -234,26 +240,23 @@
     text-wrap: pretty;
   }
 
-  /* --- Prompt blocks ------------------------------------------------------ */
+  /* --- Sections ----------------------------------------------------------- */
 
-  .block { display: flex; flex-direction: column; gap: var(--pklnx-space-8); }
+  .block { display: flex; flex-direction: column; }
 
-  /* The shell prompt, kept as recognition: one small pklnx-code line above
-     its card, the $ in star. */
-  .prompt {
-    display: flex;
-    align-items: baseline;
-    gap: var(--pklnx-space-8);
+  /* The List's section header: pklnx-footnote at the section weight 700 in
+     text-secondary, 6 px above its rows. It sits over the card rather than in
+     it, so its left edge is the card's 6 px inset plus the row's 10 px: the
+     header lines up with the labels below. */
+  .section-header {
     margin: 0;
-    padding: 0 var(--pklnx-space-16);
-    font-family: var(--pklnx-font-mono);
+    padding: 0 var(--pklnx-space-16) var(--pklnx-space-6);
     font-size: 13px;
-    line-height: 1.5;
-    font-weight: 400;
+    line-height: 1.45;
+    font-weight: 700;
     letter-spacing: 0;
     color: var(--pklnx-text-secondary);
   }
-  .prompt .sigil { color: var(--pklnx-star); }
 
   /* A Card: surface, radius-xl, shadow-card, text in text. Its content is
      inset by 6 px, as the rows of the service list on pklnx/root. */
@@ -266,7 +269,7 @@
     color: var(--pklnx-text);
   }
 
-  /* The whois output as the List's rows (8 px 10 px, pklnx-row), a separator
+  /* The facts as the List's rows (8 px 10 px, pklnx-row), a separator
      hairline between rows, inset like the message list's.
      minmax(0, 1fr) rather than 1fr: an fr track's automatic minimum is
      min-content, and "hermes.pklnx.space" is one unbreakable word — at 320 px
@@ -302,8 +305,8 @@
   }
   .fact dd { margin: 0; }
 
-  /* Hosts, addresses and the number stay Plex Mono (pklnx-code). */
-  .code {
+  /* Host names, and only host names, are Plex Mono (pklnx-code). */
+  .host {
     font-family: var(--pklnx-font-mono);
     font-size: 13px;
     line-height: 1.5;
@@ -316,7 +319,7 @@
   }
 
   /* pklnx-body, reading line height */
-  .motd {
+  .notice {
     margin: 0;
     padding: var(--pklnx-space-8) var(--pklnx-space-10);
     max-width: 68ch;
@@ -358,69 +361,57 @@
 <body>
 
 <header>
-  <!-- The design system's mark (pklnx-mark-dark.svg): three stacked plates,
-       flat in the star colour. -->
-  <a href="https://pklnx.space" aria-label="pklnx.space">
-    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-      <path class="star" d="M32.54 6.93 L58.54 19.93 A1.2 1.2 0 0 1 58.54 22.07 L32.54 35.07 A1.2 1.2 0 0 1 31.46 35.07 L5.46 22.07 A1.2 1.2 0 0 1 5.46 19.93 L31.46 6.93 A1.2 1.2 0 0 1 32.54 6.93 Z"/>
-      <path class="star" d="M12.08 27.62 L5.46 30.93 A1.2 1.2 0 0 0 5.46 33.07 L31.46 46.07 A1.2 1.2 0 0 0 32.54 46.07 L58.54 33.07 A1.2 1.2 0 0 0 58.54 30.93 L51.92 27.62 L33.43 36.86 A3.2 3.2 0 0 1 30.57 36.86 Z"/>
-      <path class="star" d="M12.08 38.62 L5.46 41.93 A1.2 1.2 0 0 0 5.46 44.07 L31.46 57.07 A1.2 1.2 0 0 0 32.54 57.07 L58.54 44.07 A1.2 1.2 0 0 0 58.54 41.93 L51.92 38.62 L33.43 47.86 A3.2 3.2 0 0 1 30.57 47.86 Z"/>
+  <!-- The design system's lockup (pklnx-lockup-dark.svg): the three plates in
+       front of the pklnx.space wordmark, paths unchanged; the colours come
+       from the .star and .ink classes. Links back to pklnx.space. -->
+  <a href="https://pklnx.space" aria-label="pklnx.space – zur Startseite">
+    <svg class="lockup" viewBox="-202.53 -104.7 838.03 134.41" aria-hidden="true">
+      <g transform="translate(-215.33 -122.83) scale(2.6667)">
+        <path class="star" d="M32.54 6.93 L58.54 19.93 A1.2 1.2 0 0 1 58.54 22.07 L32.54 35.07 A1.2 1.2 0 0 1 31.46 35.07 L5.46 22.07 A1.2 1.2 0 0 1 5.46 19.93 L31.46 6.93 A1.2 1.2 0 0 1 32.54 6.93 Z"/>
+        <path class="star" d="M12.08 27.62 L5.46 30.93 A1.2 1.2 0 0 0 5.46 33.07 L31.46 46.07 A1.2 1.2 0 0 0 32.54 46.07 L58.54 33.07 A1.2 1.2 0 0 0 58.54 30.93 L51.92 27.62 L33.43 36.86 A3.2 3.2 0 0 1 30.57 36.86 Z"/>
+        <path class="star" d="M12.08 38.62 L5.46 41.93 A1.2 1.2 0 0 0 5.46 44.07 L31.46 57.07 A1.2 1.2 0 0 0 32.54 57.07 L58.54 44.07 A1.2 1.2 0 0 0 58.54 41.93 L51.92 38.62 L33.43 47.86 A3.2 3.2 0 0 1 30.57 47.86 Z"/>
+      </g>
+      <path class="ink" d="M6.9 -51.6H19.7V-42.5H20.4Q22.5 -47.2 26.15 -50Q29.8 -52.8 35.8 -52.8Q40.2 -52.8 43.85 -51.15Q47.5 -49.5 50.1 -46.15Q52.7 -42.8 54.1 -37.7Q55.5 -32.6 55.5 -25.8Q55.5 -19 54.1 -13.9Q52.7 -8.8 50.1 -5.45Q47.5 -2.1 43.85 -0.45Q40.2 1.2 35.8 1.2Q29.8 1.2 26.15 -1.6Q22.5 -4.4 20.4 -9.1H19.7V20H6.9ZM30.4 -9Q36 -9 39.05 -12.4Q42.1 -15.8 42.1 -21.7V-29.9Q42.1 -35.8 39.05 -39.2Q36 -42.6 30.4 -42.6Q26 -42.6 22.85 -40.45Q19.7 -38.3 19.7 -33.9V-17.7Q19.7 -13.3 22.85 -11.15Q26 -9 30.4 -9Z M66.7 -74H79.5V-30.6H80.1L87.6 -38.8L100.3 -51.6H115.2L94.7 -31.3L117.4 0H102.1L85.6 -24L79.5 -18.2V0H66.7Z M125.2 -10.1H141.6V-63.9H125.2V-74H154.4V-10.1H170.9V0H125.2Z M184.5 0V-51.6H197.3V-42.5H197.8Q199.5 -46.7 203.05 -49.75Q206.6 -52.8 212.9 -52.8Q220.5 -52.8 225.25 -47.75Q230 -42.7 230 -33.3V0H217.2V-31.5Q217.2 -42.7 207.5 -42.7Q205.5 -42.7 203.7 -42.2Q201.9 -41.7 200.45 -40.65Q199 -39.6 198.15 -38.1Q197.3 -36.6 197.3 -34.5V0Z M239.4 0 258.7 -26.2 240.5 -51.6H255.2L261.4 -42.5L266.2 -35.3H266.9L271.7 -42.5L277.9 -51.6H291.5L273.3 -26.8L292.6 0H277.8L270.7 -10.4L265.8 -17.7H265.1L260.2 -10.4L253.1 0Z M374.8 1.2Q366.3 1.2 360.1 -1.45Q353.9 -4.1 350.4 -8.6L357.9 -15.4Q361.1 -11.9 365.25 -10Q369.4 -8.1 374.9 -8.1Q379.7 -8.1 382.6 -9.7Q385.5 -11.3 385.5 -14.6Q385.5 -17.4 383.55 -18.4Q381.6 -19.4 378.4 -19.9L370.1 -21.2Q366.9 -21.7 363.85 -22.65Q360.8 -23.6 358.45 -25.3Q356.1 -27 354.7 -29.65Q353.3 -32.3 353.3 -36.1Q353.3 -44.2 359.35 -48.5Q365.4 -52.8 376 -52.8Q383.5 -52.8 388.75 -50.7Q394 -48.6 397.4 -44.8L390.7 -37.4Q388.5 -39.8 384.85 -41.65Q381.2 -43.5 375.6 -43.5Q365.8 -43.5 365.8 -37.4Q365.8 -34.6 367.8 -33.55Q369.8 -32.5 373 -32L381.2 -30.7Q384.5 -30.2 387.55 -29.25Q390.6 -28.3 392.95 -26.6Q395.3 -24.9 396.7 -22.3Q398.1 -19.7 398.1 -15.9Q398.1 -7.9 391.95 -3.35Q385.8 1.2 374.8 1.2Z M410.9 -51.6H423.7V-42.5H424.4Q426.5 -47.2 430.15 -50Q433.8 -52.8 439.8 -52.8Q444.2 -52.8 447.85 -51.15Q451.5 -49.5 454.1 -46.15Q456.7 -42.8 458.1 -37.7Q459.5 -32.6 459.5 -25.8Q459.5 -19 458.1 -13.9Q456.7 -8.8 454.1 -5.45Q451.5 -2.1 447.85 -0.45Q444.2 1.2 439.8 1.2Q433.8 1.2 430.15 -1.6Q426.5 -4.4 424.4 -9.1H423.7V20H410.9ZM434.4 -9Q440 -9 443.05 -12.4Q446.1 -15.8 446.1 -21.7V-29.9Q446.1 -35.8 443.05 -39.2Q440 -42.6 434.4 -42.6Q430 -42.6 426.85 -40.45Q423.7 -38.3 423.7 -33.9V-17.7Q423.7 -13.3 426.85 -11.15Q430 -9 434.4 -9Z M512 0Q507.3 0 504.75 -2.35Q502.2 -4.7 501.7 -8.9H501.2Q499.8 -4.1 495.7 -1.45Q491.6 1.2 485.6 1.2Q477.8 1.2 473.2 -2.9Q468.6 -7 468.6 -14.3Q468.6 -29.9 491.5 -29.9H500.6V-33.3Q500.6 -38.2 498.2 -40.7Q495.8 -43.2 490.4 -43.2Q485.5 -43.2 482.5 -41.3Q479.5 -39.4 477.4 -36.4L470.1 -42.6Q472.5 -46.9 477.85 -49.85Q483.2 -52.8 491.7 -52.8Q501.9 -52.8 507.65 -48.05Q513.4 -43.3 513.4 -33.9V-9.6H519.5V0ZM489.9 -7.6Q494.5 -7.6 497.55 -9.75Q500.6 -11.9 500.6 -15.6V-22.5H491.8Q481.3 -22.5 481.3 -15.9V-13.9Q481.3 -10.8 483.6 -9.2Q485.9 -7.6 489.9 -7.6Z M554 1.2Q548.1 1.2 543.4 -0.7Q538.7 -2.6 535.45 -6.1Q532.2 -9.6 530.45 -14.6Q528.7 -19.6 528.7 -25.8Q528.7 -32 530.45 -37Q532.2 -42 535.45 -45.5Q538.7 -49 543.35 -50.9Q548 -52.8 553.9 -52.8Q562.1 -52.8 567.1 -49.4Q572.1 -46 574.7 -40.4L564.8 -35Q563.4 -38.3 560.85 -40.35Q558.3 -42.4 553.9 -42.4Q548.2 -42.4 545.15 -39.1Q542.1 -35.8 542.1 -30.1V-21.5Q542.1 -15.9 545.15 -12.55Q548.2 -9.2 554.1 -9.2Q558.7 -9.2 561.45 -11.3Q564.2 -13.4 565.9 -16.9L575.5 -11.2Q572.9 -5.7 567.65 -2.25Q562.4 1.2 554 1.2Z M612.2 1.2Q606 1.2 601.2 -0.7Q596.4 -2.6 593.15 -6.1Q589.9 -9.6 588.2 -14.55Q586.5 -19.5 586.5 -25.7Q586.5 -32 588.25 -37Q590 -42 593.2 -45.5Q596.4 -49 600.95 -50.9Q605.5 -52.8 611.2 -52.8Q616.8 -52.8 621.3 -50.95Q625.8 -49.1 628.95 -45.7Q632.1 -42.3 633.8 -37.5Q635.5 -32.7 635.5 -26.9V-22.7H599.3V-21.4Q599.3 -15.8 602.8 -12.35Q606.3 -8.9 612.6 -8.9Q617.4 -8.9 620.85 -10.85Q624.3 -12.8 626.6 -16L633.9 -8.7Q631.1 -4.6 625.75 -1.7Q620.4 1.2 612.2 1.2ZM611.3 -43.4Q605.9 -43.4 602.6 -40Q599.3 -36.6 599.3 -31V-30.3H622.7V-31.2Q622.7 -36.8 619.65 -40.1Q616.6 -43.4 611.3 -43.4Z"/>
+      <path class="star" d="M317.48 -40 L322.52 -40 L327.14 -26.14 L341 -21.52 L341 -16.48 L327.14 -11.86 L322.52 2 L317.48 2 L312.86 -11.86 L299 -16.48 L299 -21.52 L312.86 -26.14 Z"/>
     </svg>
   </a>
-  <!-- Hidden from assistive technology: the intro and the whois block say the
-       same, and a screen reader would read it out twice. -->
-  <span class="eyebrow" aria-hidden="true">Mail-Server · pklnx.space</span>
+  <!-- Hidden from assistive technology: the intro says the same one row
+       below, and a screen reader would read it out twice. -->
+  <span class="eyebrow" aria-hidden="true">Mail-Server</span>
 </header>
 
 <main>
 
   <section class="hero">
-    <!-- The wordmark: "hermes" in IBM Plex Mono SemiBold, built like the
-         design system's pklnx wordmark (scripts/build_logo.py of 0.4.0:
-         100-unit font size, 59-unit pitch, tight viewBox). Paths generated
-         from IBM Plex Mono and kept unchanged; only their colour follows the
-         foundation. See README. -->
-    <h1>
-      <svg class="wordmark" viewBox="7.5 -74 340.6 75.2" role="img" aria-label="hermes">
-        <path class="ink" d="M7.5 -74H20.3V-42.5H20.8Q22.5 -46.7 26.05 -49.75Q29.6 -52.8 35.9 -52.8Q43.5 -52.8 48.25 -47.75Q53 -42.7 53 -33.3V0H40.2V-31.5Q40.2 -42.7 30.5 -42.7Q28.5 -42.7 26.7 -42.2Q24.9 -41.7 23.45 -40.65Q22 -39.6 21.15 -38.1Q20.3 -36.6 20.3 -34.5V0H7.5Z M90.2 1.2Q84 1.2 79.2 -0.7Q74.4 -2.6 71.15 -6.1Q67.9 -9.6 66.2 -14.55Q64.5 -19.5 64.5 -25.7Q64.5 -32 66.25 -37Q68 -42 71.2 -45.5Q74.4 -49 78.95 -50.9Q83.5 -52.8 89.2 -52.8Q94.8 -52.8 99.3 -50.95Q103.8 -49.1 106.95 -45.7Q110.1 -42.3 111.8 -37.5Q113.5 -32.7 113.5 -26.9V-22.7H77.3V-21.4Q77.3 -15.8 80.8 -12.35Q84.3 -8.9 90.6 -8.9Q95.4 -8.9 98.85 -10.85Q102.3 -12.8 104.6 -16L111.9 -8.7Q109.1 -4.6 103.75 -1.7Q98.4 1.2 90.2 1.2ZM89.3 -43.4Q83.9 -43.4 80.6 -40Q77.3 -36.6 77.3 -31V-30.3H100.7V-31.2Q100.7 -36.8 97.65 -40.1Q94.6 -43.4 89.3 -43.4Z M125.5 -10.1H138.3V-41.5H125.5V-51.6H151.1V-37.5H151.9Q152.6 -40.2 153.85 -42.75Q155.1 -45.3 157.05 -47.25Q159 -49.2 161.8 -50.4Q164.6 -51.6 168.5 -51.6H174.1V-39.6H163.5Q157.7 -39.6 154.4 -36.2Q151.1 -32.8 151.1 -27.5V-10.1H164.9V0H125.5Z M180.7 0V-51.6H191.3V-44.5H191.9Q193.1 -47.9 195.35 -50.35Q197.6 -52.8 201.7 -52.8Q205.6 -52.8 207.9 -50.55Q210.2 -48.3 210.9 -44.2H211.4Q212.7 -47.7 215.25 -50.25Q217.8 -52.8 222.5 -52.8Q228.2 -52.8 230.7 -48.7Q233.2 -44.6 233.2 -36.6V0H222.7V-35.1Q222.7 -39.6 221.45 -41.4Q220.2 -43.2 217.7 -43.2Q215.4 -43.2 213.85 -41.7Q212.3 -40.2 212.3 -37.1V0H201.7V-35.1Q201.7 -39.6 200.5 -41.4Q199.3 -43.2 196.8 -43.2Q194.4 -43.2 192.85 -41.7Q191.3 -40.2 191.3 -37.1V0Z M267.2 1.2Q261 1.2 256.2 -0.7Q251.4 -2.6 248.15 -6.1Q244.9 -9.6 243.2 -14.55Q241.5 -19.5 241.5 -25.7Q241.5 -32 243.25 -37Q245 -42 248.2 -45.5Q251.4 -49 255.95 -50.9Q260.5 -52.8 266.2 -52.8Q271.8 -52.8 276.3 -50.95Q280.8 -49.1 283.95 -45.7Q287.1 -42.3 288.8 -37.5Q290.5 -32.7 290.5 -26.9V-22.7H254.3V-21.4Q254.3 -15.8 257.8 -12.35Q261.3 -8.9 267.6 -8.9Q272.4 -8.9 275.85 -10.85Q279.3 -12.8 281.6 -16L288.9 -8.7Q286.1 -4.6 280.75 -1.7Q275.4 1.2 267.2 1.2ZM266.3 -43.4Q260.9 -43.4 257.6 -40Q254.3 -36.6 254.3 -31V-30.3H277.7V-31.2Q277.7 -36.8 274.65 -40.1Q271.6 -43.4 266.3 -43.4Z M324.8 1.2Q316.3 1.2 310.1 -1.45Q303.9 -4.1 300.4 -8.6L307.9 -15.4Q311.1 -11.9 315.25 -10Q319.4 -8.1 324.9 -8.1Q329.7 -8.1 332.6 -9.7Q335.5 -11.3 335.5 -14.6Q335.5 -17.4 333.55 -18.4Q331.6 -19.4 328.4 -19.9L320.1 -21.2Q316.9 -21.7 313.85 -22.65Q310.8 -23.6 308.45 -25.3Q306.1 -27 304.7 -29.65Q303.3 -32.3 303.3 -36.1Q303.3 -44.2 309.35 -48.5Q315.4 -52.8 326 -52.8Q333.5 -52.8 338.75 -50.7Q344 -48.6 347.4 -44.8L340.7 -37.4Q338.5 -39.8 334.85 -41.65Q331.2 -43.5 325.6 -43.5Q315.8 -43.5 315.8 -37.4Q315.8 -34.6 317.8 -33.55Q319.8 -32.5 323 -32L331.2 -30.7Q334.5 -30.2 337.55 -29.25Q340.6 -28.3 342.95 -26.6Q345.3 -24.9 346.7 -22.3Q348.1 -19.7 348.1 -15.9Q348.1 -7.9 341.95 -3.35Q335.8 1.2 324.8 1.2Z"/>
-      </svg>
-    </h1>
-    <p class="tagline">Privater Mail-Server. Benannt nach dem Boten der griechischen Götter, der Nachrichten zwischen den Welten überbringt.</p>
+    <h1 class="title">hermes.pklnx.space</h1>
+    <p class="intro">Mail-Server von pklnx.space.</p>
   </section>
 
-  <section class="block" aria-labelledby="whois-title">
-    <h2 class="prompt" id="whois-title">
-      <span class="sigil" aria-hidden="true">$</span>
-      <span>whois hermes</span>
-    </h2>
+  <section class="block" aria-labelledby="server-title">
+    <h2 class="section-header" id="server-title">Server</h2>
     <dl class="card">
-      <div class="fact"><dt>host</dt><dd class="code">hermes.pklnx.space</dd></div>
-      <div class="fact"><dt>dienst</dt><dd>E-Mail (SMTP · IMAP)</dd></div>
-      <div class="fact"><dt>herkunft</dt><dd>Griech. Hermes — Bote, Wegbereiter, Übermittler</dd></div>
-      <div class="fact"><dt>betreiber</dt><dd class="code"><a href="https://pklnx.space">pklnx.space</a></dd></div>
+      <div class="fact"><dt>Host</dt><dd class="host">hermes.pklnx.space</dd></div>
+      <div class="fact"><dt>Dienst</dt><dd>E-Mail (SMTP · IMAP)</dd></div>
+      <div class="fact"><dt>Betreiber</dt><dd class="host"><a href="https://pklnx.space">pklnx.space</a></dd></div>
     </dl>
   </section>
 
+  <!-- The responsible person's contact for the mail server: the PTR page that
+       large mail providers ask for. Complete and visible on load. -->
   <section class="block" aria-labelledby="contact-title">
-    <h2 class="prompt" id="contact-title">
-      <span class="sigil" aria-hidden="true">$</span>
-      <span>whois -a hermes</span>
-    </h2>
+    <h2 class="section-header" id="contact-title">Verantwortlich</h2>
     <dl class="card">
-      <div class="fact"><dt>name</dt><dd>Patrick Klein</dd></div>
-      <div class="fact"><dt>anschrift</dt><dd>An der Heideblume 3, 59558 Lippstadt</dd></div>
-      <div class="fact"><dt>e-mail</dt><dd class="code"><a href="mailto:postmaster@pklnx.space">postmaster@pklnx.space</a></dd></div>
-      <div class="fact"><dt>telefon</dt><dd class="code"><a href="tel:+4915679752580">+49 1567 9752580</a></dd></div>
+      <div class="fact"><dt>Name</dt><dd>Patrick Klein</dd></div>
+      <div class="fact"><dt>Anschrift</dt><dd>An der Heideblume 3, 59558 Lippstadt</dd></div>
+      <div class="fact"><dt>E-Mail</dt><dd><a href="mailto:postmaster@pklnx.space">postmaster@pklnx.space</a></dd></div>
+      <div class="fact"><dt>Telefon</dt><dd><a href="tel:+4915679752580">+49 1567 9752580</a></dd></div>
     </dl>
   </section>
 
-  <section class="block" aria-labelledby="motd-title">
-    <h2 class="prompt" id="motd-title">
-      <span class="sigil" aria-hidden="true">$</span>
-      <span>cat /etc/motd</span>
-    </h2>
+  <section class="block" aria-labelledby="notice-title">
+    <h2 class="section-header" id="notice-title">Hinweis</h2>
     <div class="card">
-      <p class="motd">„Was ihm anvertraut wird, kommt an.“ — Zugang nur für eingerichtete Konten. Anfragen an den Betreiber.</p>
+      <p class="notice">Zugang nur für eingerichtete Konten. Anfragen an den Betreiber.</p>
     </div>
   </section>
 

@@ -39,45 +39,49 @@ favicon SVG. That is an identifier, not a URL that gets fetched.
 
 ## Content
 
-The page is in German: the `hermes` wordmark, a one-line explanation of the name, a
-`whois hermes` card of host facts, a `whois -a hermes` card naming the person responsible
-for mail dispatch, and a `cat /etc/motd` card, each under its shell prompt.
+The page is in German and deliberately sober: the host name as title, one line under it, a
+"Server" card of host facts, a "Verantwortlich" card naming the person responsible for mail
+dispatch, and a "Hinweis" card, each under a section header.
 
-| Element     | Text                                             |
-|-------------|--------------------------------------------------|
-| Header      | logo mark (links to `pklnx.space`) · `Mail-Server · pklnx.space` |
-| Wordmark    | `hermes` in IBM Plex Mono SemiBold (inline SVG)  |
-| `host`      | `hermes.pklnx.space`                             |
-| `dienst`    | `E-Mail (SMTP · IMAP)`                           |
-| `herkunft`  | `Griech. Hermes — Bote, Wegbereiter, Übermittler` |
-| `betreiber` | `pklnx.space`                                    |
-| `name`      | responsible person for mail dispatch              |
-| `anschrift` | postal address                                    |
-| `e-mail`    | contact address (`mailto:` link)                  |
-| `telefon`   | contact phone (`tel:` link)                       |
-| Footer      | `hermes.pklnx.space` · arrow icon + link back to `pklnx.space` |
+| Element        | Text                                             |
+|----------------|--------------------------------------------------|
+| Header         | lockup `pklnx★space` (links to `pklnx.space`) · `Mail-Server` |
+| Title          | `hermes.pklnx.space`                             |
+| Intro          | `Mail-Server von pklnx.space.`                   |
+| **Server**     |                                                  |
+| Host           | `hermes.pklnx.space`                             |
+| Dienst         | `E-Mail (SMTP · IMAP)`                           |
+| Betreiber      | `pklnx.space` (link)                             |
+| **Verantwortlich** |                                              |
+| Name           | responsible person for mail dispatch              |
+| Anschrift      | postal address                                    |
+| E-Mail         | contact address (`mailto:` link)                  |
+| Telefon        | contact phone (`tel:` link)                       |
+| **Hinweis**    | `Zugang nur für eingerichtete Konten. Anfragen an den Betreiber.` |
+| Footer         | `hermes.pklnx.space` · arrow icon + link back to `pklnx.space` |
 
-The `whois -a hermes` block exists so that the PTR domain of the mail server's outbound IP
+The "Verantwortlich" card exists so that the PTR domain of the mail server's outbound IP
 resolves to a page that shows the responsible person's direct contact details on load — not
 just a link elsewhere. Large mail providers' postmaster teams check for this before lifting a
-reputation block on a new sender IP.
+reputation block on a new sender IP. All four rows stay complete and visible.
 
 The page copy is German (`<html lang="de">`) with normal German capitalisation, as the
-design system asks; only the `whois` field labels and host names stay lower-case, as
-command output. The repository's docs, comments and commit messages are English. `<meta name="description">` repeats the one-line description — change
-both together.
+design system asks, field labels included; only host names stay lower-case. The
+repository's docs, comments and commit messages are English. The one-line description
+appears three times — the eyebrow (short form), the intro and `<meta name="description">` —
+change them together.
 
 ## Design
 
 The page follows the **[pklnx design system](https://github.com/pklnx/design-system)**, the
 foundation of its release 0.4.0 (dark grounds and surfaces, an indigo accent, Inter for
-text, IBM Plex Mono for the wordmark and code), the same as
-[`pklnx/root`](https://github.com/pklnx/root): a header bar with the logo mark, the wordmark
-set large, and the facts as rows on cards, each under a small `$` prompt kept from the
-earlier terminal look. It takes the look only (tokens, type styles, radii, spacing, logo,
-the look of the library's Card, List and AppHeader), reproduced in the page's own inline
-CSS: no CSS file, no React components, no script, and none of the design system's business
-voice.
+text, IBM Plex Mono for the wordmark and host names), the same as
+[`pklnx/root`](https://github.com/pklnx/root): a header bar with the logo lockup, the host
+name as title, and the facts as rows on cards, each under a section header in the style of
+the design system's List; serious and restrained, no display type. It takes the look only
+(tokens, type styles, radii, spacing, logo, the look of the library's Card, List and
+AppHeader), reproduced in the page's own inline CSS: no CSS file, no React components, no
+script, and none of the design system's business voice.
 
 - **Dark only.** The page uses the foundation's dark values; no light theme, no
   `prefers-color-scheme` switch.
@@ -86,81 +90,33 @@ voice.
   #2c2c2e` (the cards), `--pklnx-separator` (every hairline), `--pklnx-text #f5f5f7`,
   `--pklnx-text-secondary #adadb2`, `--pklnx-accent #9e99f9` (links), `--pklnx-focus
   #9e99f9`, `--pklnx-star #9791f1`, `--pklnx-shadow-card` (none on dark), plus radii,
-  `space-*` steps, a few sizes and the `--pklnx-font-*` stacks. `--pklnx-star` appears in
-  exactly two places, the mark and the `$` sigils; links use `--pklnx-accent`.
+  `space-*` steps, a few sizes and the `--pklnx-font-*` stacks. `--pklnx-star` appears
+  only in the logo (the lockup's plates and its star); links use `--pklnx-accent`.
 - **Contrast** (WCAG): text 15.63:1 on the ground and 12.80 on a card; secondary text 7.61 /
   6.24; links 6.79 / 5.56; the focus ring the same as the links, against 3:1 needed; the
   star 6.19 on the ground.
-- **Type:** the foundation's styles. Inter for prose and labels (intro `pklnx-body-large`,
-  eyebrow and `whois` labels `pklnx-footnote`, prose values `pklnx-row` (14.5 px, 16 px on
-  a touch screen, through the foundation's `--pklnx-row-font-size`), motd `pklnx-body`);
-  IBM Plex Mono for host names and code values (`host`, `betreiber`, `e-mail`, `telefon` in
-  `pklnx-code`), the prompts and the footer.
-- **Cards and rows:** each block is a Card (`surface`, `radius-xl`, no shadow on dark); the
-  `whois` facts are List rows (8 px 10 px, a hairline between rows), label beside value.
-- **Wordmark:** `hermes` in IBM Plex Mono SemiBold as inline SVG paths, so it renders the
-  same with or without the webfont, built the way the design system's 0.4.0
-  `scripts/build_logo.py` builds the pklnx wordmark, without the star: 100-unit font size,
-  59-unit pitch (0.6 em advance, −0.01 em letter-spacing), baseline at y = 0, viewBox the
-  tight box of the glyphs, `7.5 -74 340.6 75.2`. Its colour comes only from `.ink`
-  (`--pklnx-text`). Its CSS clamp, `clamp(128px, 35.2vw, 374.4px)`, is root's
-  `clamp(236px, 65vw, 691px)` scaled by 340.6 / 628.6 units, so both wordmarks stand at the
-  same letter height (at most 1.0992 px per unit). Regenerate the paths (below) rather than
-  drawing them by hand.
-- **Mark and favicon:** the design system's current `pklnx-mark-dark.svg` (three stacked
-  plates in the star colour) and `pklnx-favicon.svg`, paths unchanged.
+- **Type:** the foundation's styles. The title is `pklnx-large-title` (44 px; below 40 rem
+  36 px, shrunk further where needed so the host name stays on one line at 320 px) in IBM
+  Plex Mono 400, since it is a host name and 400 is the only Plex Mono file shipped. Inter
+  for everything else: intro `pklnx-body-large`, section headers `pklnx-footnote` at weight
+  700, eyebrow and field labels `pklnx-footnote`, values `pklnx-row` (14.5 px, 16 px on a
+  touch screen, through the foundation's `--pklnx-row-font-size`), the Hinweis
+  `pklnx-body`. IBM Plex Mono only for host names: the title, the `Host` and `Betreiber`
+  values (`pklnx-code`) and the footer; e-mail address and phone number are Inter.
+- **Cards and rows:** each section is a Card (`surface`, `radius-xl`, no shadow on dark);
+  the facts are List rows (8 px 10 px, a hairline between rows), label beside value. Section
+  headers line up with the labels (the card's 6 px inset plus the row's 10 px).
+- **Lockup and favicon:** the design system's current `pklnx-lockup-dark.svg` (three stacked
+  plates in the star colour in front of the `pklnx★space` wordmark), 24 px high, and
+  `pklnx-favicon.svg`, paths unchanged.
 - Focus is the library's 2 px ring in the focus colour, outside every link; Carbon icons
   filled in `currentColor`. **Nothing animates.**
-- Below 40 rem the header's eyebrow is dropped; below 30 rem the `whois` labels stack above
+- Below 40 rem the header's eyebrow is dropped; below 30 rem the field labels stack above
   their values. `header, main, footer { min-width: 0 }` and the `minmax(0, 1fr)` value
   column keep the page from scrolling sideways at 320 px.
-
-### Regenerating the wordmark
-
-The paths come from `IBMPlexMono-SemiBold.woff2` of `@ibm/plex-mono` 2.5.0, the file the
-design system's `scripts/build_logo.py` reads, with fontTools and brotli at the versions of
-the design system's `scripts/requirements-logo.txt` (fonttools 4.68.0, brotli 1.2.1):
-
-```sh
-npm pack @ibm/plex-mono@2.5.0 && mkdir mono && tar xzf ibm-plex-mono-2.5.0.tgz -C mono
-python3 -m venv venv
-venv/bin/pip install --require-hashes --only-binary :all: \
-  -r <design-system>/scripts/requirements-logo.txt
-venv/bin/python hermes_wordmark.py mono/package/fonts/complete/woff2/IBMPlexMono-SemiBold.woff2
-```
-
-`hermes_wordmark.py` is not kept in the repository; it is this:
-
-```python
-import math, sys
-from fontTools.ttLib import TTFont
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.pens.boundsPen import BoundsPen
-
-fmt = lambda v: ("%.2f" % v).rstrip("0").rstrip(".")
-font = TTFont(sys.argv[1])
-gs, cmap = font.getGlyphSet(), font.getBestCmap()
-scale = 100 / font["head"].unitsPerEm                # 100-unit font size
-pitch = font["hmtx"]["zero"][0] * scale - 1          # 59: 0.6 em advance, -0.01 em tracking
-paths, box = [], [math.inf, math.inf, -math.inf, -math.inf]
-for i, ch in enumerate("hermes"):
-    t = (scale, 0, 0, -scale, i * pitch, 0)          # baseline at y = 0
-    pen, bpen = SVGPathPen(gs, ntos=fmt), BoundsPen(gs)
-    gs[cmap[ord(ch)]].draw(TransformPen(pen, t))
-    gs[cmap[ord(ch)]].draw(TransformPen(bpen, t))
-    paths.append(pen.getCommands())
-    box = [min(box[0], bpen.bounds[0]), min(box[1], bpen.bounds[1]),
-           max(box[2], bpen.bounds[2]), max(box[3], bpen.bounds[3])]
-x0, y0 = math.floor(box[0] * 100 + 1e-9) / 100, math.floor(box[1] * 100 + 1e-9) / 100
-x1, y1 = math.ceil(box[2] * 100 - 1e-9) / 100, math.ceil(box[3] * 100 - 1e-9) / 100
-print(f'viewBox="{fmt(x0)} {fmt(y0)} {fmt(x1 - x0)} {fmt(y1 - y0)}"')
-print(f'd="{" ".join(paths)}"')
-```
-
-It prints the `viewBox` and the `d` of the one `<path class="ink">` in `index.html`; paste
-both unchanged. A new viewBox width also means a new clamp: scale root's
-`clamp(236px, 65vw, 691px)` by the new width over 628.6.
+- Earlier versions (the terminal looks, the `hermes` wordmark with its fontTools
+  regeneration script, the console version with shell prompts) are reachable through the git
+  history.
 
 ## Deployment
 
@@ -304,7 +260,7 @@ consent-free operation, you did not misconfigure the CSP.
 The page is set in **[Inter](https://github.com/rsms/inter)**, Copyright 2016 The Inter
 Project Authors, and **[IBM Plex Mono](https://github.com/IBM/plex)**, © 2017 IBM Corp. with
 Reserved Font Name "Plex", both under the SIL Open Font License 1.1. Full provenance,
-licence texts and the regeneration procedure:
+licence texts and how the files were obtained:
 [`fonts/README.md`](fonts/README.md).
 
 ## License
