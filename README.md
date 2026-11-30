@@ -13,10 +13,9 @@ The page loads **nothing** from the outside — no web fonts, no CDNs, no analyt
 external images. That is what lets it run without a consent banner. In practice, for every
 change to this file:
 
-- CSS stays inline (in `<style>` and in the `style="…"` attributes the layout is built
-  from); no `@import`, no `<link rel="stylesheet">`
+- CSS stays inline in `<style>`; no `@import`, no `<link rel="stylesheet">`
 - no JavaScript, no `<script>` tags
-- **the typefaces are self-hosted, not fetched.** IBM Plex Mono and IBM Plex Sans live in
+- **the typefaces are self-hosted, not fetched.** Inter and IBM Plex Mono live in
   `fonts/` and are served from this origin; the CSP allows `font-src 'self'` and nothing
   else. A `fonts.googleapis.com` link would hand every visitor's IP address to Google —
   precisely what this rule exists to prevent. See [`fonts/README.md`](fonts/README.md)
@@ -25,8 +24,8 @@ change to this file:
   never goes looking for `/favicon.ico`
 - no build step, no framework
 
-Loading the page issues exactly **four** requests, all to this origin: the HTML and the
-three `woff2` files (preloaded from `<head>`).
+Loading the page issues exactly **three** requests, all to this origin: the HTML and the
+two `woff2` files (preloaded from `<head>`). The CI smoke test checks the font list.
 
 CI enforces this: a step in `.github/workflows/docker.yml` fails the build if `index.html`
 gains a `<script>`, an `@import`, a stylesheet/preconnect/dns-prefetch `<link>`, a `<link>`
@@ -40,9 +39,9 @@ favicon SVG. That is an identifier, not a URL that gets fetched.
 
 ## Content
 
-The page is a terminal transcript in German: the `hermes` wordmark, a one-line explanation of
-the name, a `whois hermes` block of host facts, a `whois -a hermes` block naming the person
-responsible for mail dispatch, and a `cat /etc/motd` line.
+The page is in German: the `hermes` wordmark, a one-line explanation of the name, a
+`whois hermes` card of host facts, a `whois -a hermes` card naming the person responsible
+for mail dispatch, and a `cat /etc/motd` card, each under its shell prompt.
 
 | Element     | Text                                             |
 |-------------|--------------------------------------------------|
@@ -70,35 +69,46 @@ both together.
 
 ## Design
 
-The page follows the **[pklnx design system](https://github.com/pklnx/design-system)**
-(IBM Carbon v11, G100 dark theme, Purple as the one accent), the same as
-[`pklnx/root`](https://github.com/pklnx/root): a hairline-ruled header with the logo mark
-(space-bar bracket + star), the wordmark set large, and the fact blocks under `$` prompts
-against a vertical rule. It takes the look only (tokens, type, spacing, logo, prompt
-style): no Carbon CSS, no components, no script, and none of the design system's business
+The page follows the **[pklnx design system](https://github.com/pklnx/design-system)**, the
+foundation of its release 0.4.0 (dark grounds and surfaces, an indigo accent, Inter for
+text, IBM Plex Mono for the wordmark and code), the same as
+[`pklnx/root`](https://github.com/pklnx/root): a header bar with the logo mark, the wordmark
+set large, and the facts as rows on cards, each under a small `$` prompt kept from the
+earlier terminal look. It takes the look only (tokens, type styles, radii, spacing, logo,
+the look of the library's Card, List and AppHeader), reproduced in the page's own inline
+CSS: no CSS file, no React components, no script, and none of the design system's business
 voice.
 
-- **Colours and spacing** are Carbon tokens under their Carbon names and G100 values,
-  declared once as `:root` variables in `index.html`: `--background #161616`,
-  `--border-subtle-00 #393939`, `--text-primary #f4f4f4`, `--text-secondary #c6c6c6`,
-  `--link-primary #be95ff`, `--link-primary-hover #d4bbff`, `--focus #ffffff`, the brand's
-  `--star #a56eff`, plus `--spacing-*` and the `--font-*` stacks. `--star` is the only
-  accent and appears in exactly two places, the star in the mark and the `$` sigils; links
-  use `--link-primary`. Every dimmed text is `--text-secondary`, 10.6:1 against the
-  background.
-- **Type:** Carbon's productive scale. IBM Plex Mono for command output (`whois` labels and
-  values in `code-02`, footer in `code-01`) and the prompts (the design system's `prompt`
-  style, Plex Mono SemiBold 28 px, 20 px below 40 rem); IBM Plex Sans for language (eyebrow
-  `label-01`, intro and motd `body-02`).
-- **Wordmark:** `hermes` in IBM Plex Mono Bold inside the space-bar bracket of the
-  pklnx.space logo, as inline SVG paths, so it renders the same with or without the
-  webfont. It is built exactly like the design system's wordmark (`scripts/build_logo.py`
-  there): 60-unit advance, bracket 8.5 units thick and 34 units outside the glyph bounds,
-  bracket depth taken from the pklnx wordmark so both stand at the same height, viewBox
-  `-27.5 -72 414.9 112.5`. Its CSS clamp is root's scaled by 414.9/715.4. Generate new paths
-  from IBM Plex Mono rather than drawing them by hand.
-- Square corners, no shadows, Carbon focus (2 px white inside on the mark, 1 px on text
-  links), Carbon icons filled in `currentColor`. **Nothing animates.**
+- **Dark only.** The page uses the foundation's dark values; no light theme, no
+  `prefers-color-scheme` switch.
+- **Tokens** are the foundation's, under their `--pklnx-*` names and dark values, declared
+  once as `:root` variables in `index.html`: `--pklnx-ground #1c1c1e`, `--pklnx-surface
+  #2c2c2e` (the cards), `--pklnx-separator` (every hairline), `--pklnx-text #f5f5f7`,
+  `--pklnx-text-secondary #adadb2`, `--pklnx-accent #9e99f9` (links), `--pklnx-focus
+  #9e99f9`, `--pklnx-star #9791f1`, `--pklnx-shadow-card` (none on dark), plus radii,
+  `space-*` steps, a few sizes and the `--pklnx-font-*` stacks. `--pklnx-star` appears in
+  exactly two places, the mark and the `$` sigils; links use `--pklnx-accent`.
+- **Contrast** (WCAG): text 15.63:1 on the ground and 12.80 on a card; secondary text 7.61 /
+  6.24; links 6.79 / 5.56; the focus ring the same as the links, against 3:1 needed; the
+  star 6.19 on the ground.
+- **Type:** the foundation's styles. Inter for prose and labels (intro `pklnx-body-large`,
+  eyebrow and `whois` labels `pklnx-footnote`, prose values `pklnx-row`, motd `pklnx-body`);
+  IBM Plex Mono for host names and code values (`host`, `betreiber`, `e-mail`, `telefon` in
+  `pklnx-code`), the prompts and the footer.
+- **Cards and rows:** each block is a Card (`surface`, `radius-xl`, no shadow on dark); the
+  `whois` facts are List rows (8 px 10 px, a hairline between rows), label beside value.
+- **Wordmark:** `hermes` in IBM Plex Mono Bold inside the space-bar bracket of the earlier
+  pklnx.space logo, as inline SVG paths, so it renders the same with or without the webfont.
+  Its paths stay as they are; only its colour follows the foundation (`.ink` is
+  `--pklnx-text`). It was built like the design system's wordmark of that time
+  (`scripts/build_logo.py` there): 60-unit advance, bracket 8.5 units thick and 34 units
+  outside the glyph bounds, viewBox `-27.5 -72 414.9 112.5`. Its CSS clamp sets the same
+  px-per-unit scale as the pklnx.space wordmark on root, so both stand at the same letter
+  height. Generate new paths from IBM Plex Mono rather than drawing them by hand.
+- **Mark and favicon:** the design system's current `pklnx-mark-dark.svg` (three stacked
+  plates in the star colour) and `pklnx-favicon.svg`, paths unchanged.
+- Focus is the library's 2 px ring in the focus colour, outside every link; Carbon icons
+  filled in `currentColor`. **Nothing animates.**
 - Below 40 rem the header's eyebrow is dropped; below 30 rem the `whois` labels stack above
   their values. `header, main, footer { min-width: 0 }` and the `minmax(0, 1fr)` value
   column keep the page from scrolling sideways at 320 px.
@@ -117,7 +127,7 @@ come with it.
 ### As a container
 
 The image is an `nginx:alpine` with `index.html`, `fonts/` (the `woff2` files and their
-`OFL-IBMPlex.txt` licence) and `docker/nginx.conf`
+`Inter-OFL.txt` and `OFL-IBMPlex.txt` licences) and `docker/nginx.conf`
 baked in — no build step, no runtime, no dependencies. It serves **HTTP on port 8080 only**; TLS is
 handled by the reverse proxy in front. The base image is intentionally unpinned, so every
 rebuild picks up the current nginx (mainline) with its security patches. A new minor can
@@ -196,8 +206,9 @@ A few decisions that need explaining in operation:
 Before publishing, CI checks that `index.html` pulls in nothing external, then builds the
 image, starts it with the same `--read-only --tmpfs /tmp` hardening the compose file uses,
 and checks that it becomes healthy, runs as `nginx` rather than root, serves `index.html`
-byte-for-byte, serves every `woff2` the page references byte-for-byte as `font/woff2`
-plus the `OFL-IBMPlex.txt` licence, answers `/healthz` with a 200, sends the CSP, carries no
+byte-for-byte, checks that the page references exactly the two expected `woff2` files and
+serves each byte-for-byte as `font/woff2` plus the `Inter-OFL.txt` and `OFL-IBMPlex.txt`
+licences, answers `/healthz` with a 200, sends the CSP, carries no
 Google Fonts host, and answers everything else with a 404. Pull requests run the same build and smoke test but push nothing, so a broken image
 never reaches the registry.
 
@@ -232,9 +243,8 @@ base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 This is not decoration but the enforcement of the rule at the top: the moment somebody adds
 an external resource, the browser blocks it instead of quietly loading it. `style-src
-'unsafe-inline'` is required because the CSS sits inline, in the `<style>` block and in the
-`style="…"` attributes alike; `img-src data:` covers the favicon; `font-src 'self'` covers
-the vendored typeface — **`'self'` and never a hostname**, which is the line that stops
+'unsafe-inline'` is required because the CSS sits inline in the `<style>` block; `img-src
+data:` covers the favicon; `font-src 'self'` covers the vendored typefaces — **`'self'` and never a hostname**, which is the line that stops
 Google Fonts from creeping back in. Scripts are forbidden entirely, inline ones too.
 
 If you extend the page and see a CSP violation in the browser console, you broke the
@@ -242,9 +252,10 @@ consent-free operation, you did not misconfigure the CSP.
 
 ## Credits
 
-The page is set in **[IBM Plex Mono and IBM Plex Sans](https://github.com/IBM/plex)**,
-© 2017 IBM Corp. with Reserved Font Name "Plex", under the SIL Open Font License 1.1. Full
-provenance, licence texts and the regeneration procedure:
+The page is set in **[Inter](https://github.com/rsms/inter)**, Copyright 2016 The Inter
+Project Authors, and **[IBM Plex Mono](https://github.com/IBM/plex)**, © 2017 IBM Corp. with
+Reserved Font Name "Plex", both under the SIL Open Font License 1.1. Full provenance,
+licence texts and the regeneration procedure:
 [`fonts/README.md`](fonts/README.md).
 
 ## License
@@ -253,6 +264,7 @@ The site itself is proprietary — see [`LICENSE`](LICENSE). Copyright (c) 2026 
 Klein, all rights reserved. Nothing in this repository may be used, copied, or
 redistributed without prior written permission.
 
-**Exception:** the font files under `fonts/` are not covered by that. IBM Plex Mono and
-IBM Plex Sans are third-party work under the SIL Open Font License 1.1
-([`fonts/OFL-IBMPlex.txt`](fonts/OFL-IBMPlex.txt)) and stay under their own terms.
+**Exception:** the font files under `fonts/` are not covered by that. Inter and IBM Plex
+Mono are third-party work under the SIL Open Font License 1.1
+([`fonts/Inter-OFL.txt`](fonts/Inter-OFL.txt), [`fonts/OFL-IBMPlex.txt`](fonts/OFL-IBMPlex.txt))
+and stay under their own terms.

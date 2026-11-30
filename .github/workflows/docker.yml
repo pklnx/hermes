@@ -178,20 +178,24 @@ jobs:
           # The liveness endpoint the HEALTHCHECK probes.
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/healthz)" = 200
 
-          # The page sets its type in a self-hosted font: every weight it asks
-          # for has to be there, byte-for-byte and as font/woff2. A missing file
-          # here means visitors silently fall back to the system monospace.
-          files=$(grep -o '/fonts/[a-z0-9-]\+\.woff2' index.html | sed 's|^/fonts/||' | sort -u)
-          test -n "$files"
+          # The page sets its type in two self-hosted fonts, Inter and IBM Plex
+          # Mono 400: exactly these two files, so the page makes three requests
+          # (the HTML and the two fonts). Each has to be there, byte-for-byte
+          # and as font/woff2; a missing file means visitors silently fall back
+          # to a system face. A third font is a fourth request: update this
+          # list and the docs in the same commit.
+          files=$(grep -o '/fonts/[a-z0-9-]\+\.woff2' index.html | sed 's|^/fonts/||' | LC_ALL=C sort -u)
+          test "$files" = "$(printf '%s\n' ibm-plex-mono-400.woff2 inter-latin.woff2)" \
+            || { echo "unexpected font list:"; echo "$files"; exit 1; }
           for file in $files; do
             curl -fsS -D font-headers.txt "http://127.0.0.1:8080/fonts/$file" -o served.woff2
             diff -q served.woff2 "fonts/$file"
             grep -qi '^content-type: font/woff2' font-headers.txt
           done
 
-          # The OFL requires the licence to travel with each font. IBM Plex Mono
-          # and IBM Plex Sans share one licence text, so one file covers both.
-          for licence in OFL-IBMPlex.txt; do
+          # The OFL requires the licence to travel with each font: IBM Plex
+          # Mono's and Inter's, one file each.
+          for licence in OFL-IBMPlex.txt Inter-OFL.txt; do
             curl -fsS "http://127.0.0.1:8080/fonts/$licence" -o served.txt
             diff -q served.txt "fonts/$licence"
           done
