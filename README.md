@@ -92,7 +92,8 @@ voice.
   6.24; links 6.79 / 5.56; the focus ring the same as the links, against 3:1 needed; the
   star 6.19 on the ground.
 - **Type:** the foundation's styles. Inter for prose and labels (intro `pklnx-body-large`,
-  eyebrow and `whois` labels `pklnx-footnote`, prose values `pklnx-row`, motd `pklnx-body`);
+  eyebrow and `whois` labels `pklnx-footnote`, prose values `pklnx-row` (14.5 px, 16 px on
+  a touch screen, through the foundation's `--pklnx-row-font-size`), motd `pklnx-body`);
   IBM Plex Mono for host names and code values (`host`, `betreiber`, `e-mail`, `telefon` in
   `pklnx-code`), the prompts and the footer.
 - **Cards and rows:** each block is a Card (`surface`, `radius-xl`, no shadow on dark); the

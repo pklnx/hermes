@@ -89,6 +89,9 @@
     --pklnx-focus-width:  2px;
     --pklnx-focus-offset: 2px;
 
+    /* pklnx-row's size; 16 px on a coarse pointer (below). */
+    --pklnx-row-font-size: 14.5px;
+
     /* The self-hosted faces first, system fonts behind them for the moment
        before they load (font-display: swap). */
     --pklnx-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
@@ -99,6 +102,11 @@
   /* The foundation's compact layout (max-width: 640px). */
   @media (max-width: 40rem) {
     :root { --pklnx-size-header: 54px; }
+  }
+
+  /* The foundation's touch size for List rows. */
+  @media (pointer: coarse) {
+    :root { --pklnx-row-font-size: 16px; }
   }
 
   * { box-sizing: border-box; }
@@ -272,7 +280,7 @@
     align-items: baseline;
     min-height: var(--pklnx-size-control);
     padding: var(--pklnx-space-8) var(--pklnx-space-10);
-    font-size: 14.5px;
+    font-size: var(--pklnx-row-font-size);
     line-height: 1.45;
     letter-spacing: 0;
     overflow-wrap: anywhere;

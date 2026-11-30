@@ -92,10 +92,11 @@ foundation's `--pklnx-*` names and dark values** (`theme/pklnx.css`, the
 highlight: `--pklnx-ground #1c1c1e`, `--pklnx-surface #2c2c2e` (the cards),
 `--pklnx-separator rgba(255,255,255,.09)` (every hairline), `--pklnx-text
 #f5f5f7`, `--pklnx-text-secondary #adadb2`, `--pklnx-accent #9e99f9` (links),
-`--pklnx-focus #9e99f9`, `--pklnx-star #9791f1`, `--pklnx-shadow-card none`,
-the radii `radius-s`/`radius-xl`, the `space-*` steps (the name is the px
-value), `size-control`, `size-icon-s`, `size-header`, `focus-width`,
-`focus-offset` and the two `--pklnx-font-*` stacks. Reuse those variables; don't
+`--pklnx-focus #9e99f9`, `--pklnx-star #9791f1`, `--pklnx-shadow-card none`, the
+radii `radius-s`/`radius-xl`, the `space-*` steps (the name is the px value),
+`size-control`, `size-icon-s`, `size-header`, `focus-width`, `focus-offset`,
+`--pklnx-row-font-size` (14.5 px, 16 px under `pointer: coarse`, as in the
+foundation) and the two `--pklnx-font-*` stacks. Reuse those variables; don't
 hardcode colours, and take any further token from root or the design system's
 `theme/pklnx.css` (same name, dark value) rather than inventing one. No Carbon
 token is left. `--pklnx-star` appears in exactly two places, the mark and the
@@ -115,7 +116,9 @@ hermes`, `$ whois -a hermes`, `$ cat /etc/motd`, kept as recognition by the
 maintainer's decision) above a **Card** (`surface`, `radius-xl`, `shadow-card`,
 which is `none` on dark, 6 px inset). The `whois` cards hold `<dl>` rows laid out
 as **List rows** (`pklnx-row`, 8 px 10 px, a `separator` hairline between rows
-inset by 10 px): label in a 6.5 rem column, value beside it. The footer sits
+inset by 10 px; the Inter values at `--pklnx-row-font-size`, so 16 px on a
+coarse pointer, while labels and `pklnx-code` values keep 13 px): label in a
+6.5 rem column, value beside it. The footer sits
 below a `separator` hairline.
 
 Type uses the foundation's styles, set by hand in the CSS (each rule names its
