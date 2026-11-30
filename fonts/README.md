@@ -37,7 +37,7 @@ is the design system's, byte for byte.
 | `OFL-IBMPlex.txt`         | licence for IBM Plex Mono             |                                                       |
 
 The logo is not set in a webfont at all: the mark comes from the design system's
-logo files, and the `hermes` wordmark is generated from IBM Plex Mono Bold. Both
+logo files, and the `hermes` wordmark is generated from IBM Plex Mono SemiBold. Both
 are inline SVG, so they look the same before the fonts arrive.
 
 **Inter** is `project/fonts/Inter-Latin.woff2` of the pklnx design system

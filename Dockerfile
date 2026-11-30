@@ -27,9 +27,8 @@ COPY index.html /usr/share/nginx/html/index.html
 
 # The webfonts the page sets its type in, served from this origin instead of
 # Google Fonts so no visitor request ever leaves the site. OFL-IBMPlex.txt and
-# Inter-OFL.txt go along with them because the licence requires it to accompany
-# each font — it has to be
-# in what the server hands out, not just in the repository.
+# Inter-OFL.txt go along with them because the OFL requires each font's licence
+# to accompany it — in what the server hands out, not just in the repository.
 COPY fonts/ /usr/share/nginx/html/fonts/
 
 # nginx runs unprivileged on 8080 and keeps its pid file and temp paths in /tmp,
